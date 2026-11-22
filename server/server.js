@@ -3,47 +3,28 @@ const cors = require("cors");
 require("dotenv").config();
 const contactRoute = require("./routes/contact");
 
-
 const app = express();
 
 app.use(cors());
-
-app.use(express.json());
+app.use(express.json({ limit: "50kb" }));
 
 app.get("/", (req, res) => {
-
     res.send("Portfolio Backend Running...");
-
 });
+
 app.use("/api/contact", contactRoute);
 
+// Graceful fallback for legacy portfolio-data if requested
+app.get("/api/portfolio-data", (req, res) => {
+    res.json({ message: "Portfolio data is served client-side from portfolioData.js" });
+});
 
 const PORT = process.env.PORT || 5000;
 
-const fs = require('fs');
-const path = require('path');
+if (process.env.NODE_ENV !== "production" || !process.env.VERCEL) {
+    app.listen(PORT, () => {
+        console.log(`Server running on port ${PORT}`);
+    });
+}
 
-// Portfolio data (projects, blogs, testimonials) bhejne ke liye route
-app.get('/api/portfolio-data', (req, res) => {
-    try {
-        // db.json file ka sahi path dhundna (yeh main root folder me honi chahiye)
-        const dataPath = path.join(__dirname, '../db.json');
-
-        // File ko read karna
-        const rawData = fs.readFileSync(dataPath, 'utf8');
-
-        // Data ko JSON format me frontend ko bhej dena
-        res.json(JSON.parse(rawData));
-    } catch (error) {
-        console.error("Error reading db.json file:", error);
-        res.status(500).json({ error: "Internal Server Error: Data loading failed" });
-    }
-});
-
-
-app.listen(PORT, () => {
-
-    console.log(`Server running on port ${PORT}`);
-
-});
-
+module.exports = app;

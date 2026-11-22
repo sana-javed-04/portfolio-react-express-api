@@ -3,7 +3,8 @@ import {
     FaLinkedin,
     FaEnvelope,
     FaPhoneAlt,
-    FaMapMarkerAlt
+    FaMapMarkerAlt,
+    FaCheckCircle
 } from "react-icons/fa";
 
 import { useEffect, useState } from "react";
@@ -22,18 +23,14 @@ export default function Contact() {
     const [success, setSuccess] = useState(false);
 
     const [formData, setFormData] = useState({
-
         name: "",
-
         email: "",
-
         subject: "",
-
         message: ""
-
     });
 
     const [errors, setErrors] = useState({});
+    const [submitError, setSubmitError] = useState("");
 
     useEffect(() => {
 
@@ -66,15 +63,11 @@ export default function Contact() {
     }, []);
 
     function handleChange(e) {
-
+        if (submitError) setSubmitError("");
         setFormData({
-
             ...formData,
-
             [e.target.name]: e.target.value
-
         });
-
     }
 
     function validate() {
@@ -136,71 +129,36 @@ export default function Contact() {
         }
 
         setErrors({});
+        setSubmitError("");
         setSending(true);
 
         try {
+            const response = await fetch("/api/contact", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(formData)
+            });
 
-            const response = await fetch(
+            const data = await response.json().catch(() => ({}));
 
-
-                "/api/contact",
-
-                {
-
-                    method: "POST",
-
-                    headers: {
-
-                        "Content-Type": "application/json"
-
-                    },
-
-                    body: JSON.stringify(formData)
-
-                }
-
-            );
-
-            const data = await response.json();
-
-            if (data.success) {
-
+            if (response.ok && data.success) {
                 setSuccess(true);
-
                 setFormData({
-
                     name: "",
-
                     email: "",
-
                     subject: "",
-
                     message: ""
-
                 });
-
+            } else {
+                setSubmitError(data.message || "Failed to deliver message. Please try again or email directly.");
             }
-
-            else {
-
-                alert(data.message);
-
-            }
-
-        }
-
-        catch (error) {
-
-            alert("Server Error");
-
-            console.error(error);
-
-        }
-
-        finally {
-
+        } catch (err) {
+            console.error("Contact submit error:", err);
+            setSubmitError("Unable to reach the server. Please check your internet connection or email directly.");
+        } finally {
             setSending(false);
-
         }
 
     }
@@ -350,86 +308,103 @@ export default function Contact() {
                         className="contact-form"
                         onSubmit={handleSubmit}
                         data-aos="fade-left"
+                        noValidate
                     >
-                        <input
-                            type="text"
-                            name="name"
-                            placeholder="Your Name"
-                            value={formData.name}
-                            onChange={handleChange}
-                        />
+                        <div>
+                            <input
+                                id="contact-name"
+                                type="text"
+                                name="name"
+                                placeholder="Your Name"
+                                aria-label="Your Name"
+                                autoComplete="name"
+                                aria-required="true"
+                                aria-invalid={Boolean(errors.name)}
+                                value={formData.name}
+                                onChange={handleChange}
+                            />
+                            {errors.name && (
+                                <small className="error" role="alert">
+                                    {errors.name}
+                                </small>
+                            )}
+                        </div>
 
-                        {
+                        <div>
+                            <input
+                                id="contact-email"
+                                type="email"
+                                name="email"
+                                placeholder="Email Address"
+                                aria-label="Email Address"
+                                autoComplete="email"
+                                aria-required="true"
+                                aria-invalid={Boolean(errors.email)}
+                                value={formData.email}
+                                onChange={handleChange}
+                            />
+                            {errors.email && (
+                                <small className="error" role="alert">
+                                    {errors.email}
+                                </small>
+                            )}
+                        </div>
 
-                            errors.name &&
+                        <div>
+                            <input
+                                id="contact-subject"
+                                type="text"
+                                name="subject"
+                                placeholder="Subject"
+                                aria-label="Subject"
+                                aria-required="true"
+                                aria-invalid={Boolean(errors.subject)}
+                                value={formData.subject}
+                                onChange={handleChange}
+                            />
+                            {errors.subject && (
+                                <small className="error" role="alert">
+                                    {errors.subject}
+                                </small>
+                            )}
+                        </div>
 
-                            <small className="error">
+                        <div>
+                            <textarea
+                                id="contact-message"
+                                rows="6"
+                                name="message"
+                                placeholder="Write Message"
+                                aria-label="Write Message"
+                                aria-required="true"
+                                aria-invalid={Boolean(errors.message)}
+                                value={formData.message}
+                                onChange={handleChange}
+                            />
+                            {errors.message && (
+                                <small className="error" role="alert">
+                                    {errors.message}
+                                </small>
+                            )}
+                        </div>
 
-                                {errors.name}
-
-                            </small>
-
-                        }
-
-                        <input
-                            type="email"
-                            name="email"
-                            placeholder="Email Address"
-                            value={formData.email}
-                            onChange={handleChange}
-                        />
-
-                        {
-
-                            errors.email &&
-
-                            <small className="error">
-
-                                {errors.email}
-
-                            </small>
-
-                        }
-
-                        <input
-                            type="text"
-                            name="subject"
-                            placeholder="Subject"
-                            value={formData.subject}
-                            onChange={handleChange}
-                        />
-
-                        {
-
-                            errors.subject &&
-
-                            <small className="error">
-
-                                {errors.subject}
-
-                            </small>
-
-                        }
-
-                        <textarea
-                            rows="6"
-                            name="message"
-                            placeholder="Write Message"
-                            value={formData.message}
-                            onChange={handleChange}
-                        />
-
-                        {
-
-                            errors.message &&
-
-                            <small className="error">
-
-                                {errors.message}
-
-                            </small>
-
-                        }
+                        {submitError && (
+                            <div
+                                role="alert"
+                                style={{
+                                    color: "#f87171",
+                                    background: "rgba(239, 68, 68, 0.12)",
+                                    border: "1px solid rgba(239, 68, 68, 0.3)",
+                                    padding: "12px 16px",
+                                    borderRadius: "10px",
+                                    fontSize: "0.92rem",
+                                    lineHeight: 1.5,
+                                    marginBottom: "16px"
+                                }}
+                            >
+                                {submitError}
+                            </div>
+                        )}
 
                         <button
                             className="btn primary-btn"
@@ -472,9 +447,7 @@ export default function Contact() {
                 <div className="success-box">
 
                     <div className="success-icon">
-
-                        <i className="fa-solid fa-circle-check"></i>
-
+                        <FaCheckCircle />
                     </div>
 
                     <h2>

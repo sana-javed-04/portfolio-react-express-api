@@ -18,8 +18,6 @@ export default function Services() {
 
             try {
 
-                await new Promise(resolve => setTimeout(resolve, 1500));
-
                 const data = await getServices();
 
                 setServices(data);

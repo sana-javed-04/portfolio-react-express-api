@@ -1,101 +1,93 @@
+/**
+ * Portfolio Data Access Layer
+ * Provides asynchronous getter functions compatible with existing components,
+ * reading directly from the centralized data store with zero network latency.
+ */
 
-// const API_URL = "/api/portfolio-data";
+import { portfolioData } from "../data/portfolioData.js";
 
-// // Sab se pehle aik helper function banayein jo poora data ek sath fetch karega
-// async function fetchAllData() {
-//     const res = await fetch(API_URL);
-//     if (!res.ok) {
-//         throw new Error("Failed to load portfolio data from backend");
-//     }
-//     return await res.json();
-// }
-
-
-const API_URL = "/api/portfolio-data";
-
-let portfolioData = null;
-
-async function fetchAllData() {
-
-    if (portfolioData) {
-
-        return portfolioData;
-
-    }
-
-    const res = await fetch(API_URL);
-
-    if (!res.ok) {
-
-        throw new Error("Failed to load portfolio data");
-
-    }
-
-    portfolioData = await res.json();
-
+export async function fetchAllData() {
     return portfolioData;
-
 }
 
 // ================= Profile =================
 export async function getProfile() {
-    const data = await fetchAllData();
-    return data.profile || {};
+    return portfolioData.profile || {};
+}
+
+// ================= About =================
+export async function getAbout() {
+    return portfolioData.about || {};
+}
+
+// ================= Education =================
+export async function getEducation() {
+    return portfolioData.about?.education || [];
+}
+
+// ================= Hero Stats =================
+export async function getHeroStats() {
+    return portfolioData.heroStats || {};
 }
 
 // ================= Skills =================
 export async function getSkills() {
-    const data = await fetchAllData();
-    return data.skills || [];
+    return portfolioData.skills || [];
 }
 
 // ================= Projects =================
 export async function getProjects() {
-    const data = await fetchAllData();
-    return data.projects || [];
+    return portfolioData.projects || [];
+}
+
+export async function getProjectBySlug(slug) {
+    if (!slug) return null;
+    const cleanSlug = String(slug).toLowerCase().trim();
+    return portfolioData.projects.find(p =>
+        (p.slug && p.slug.toLowerCase() === cleanSlug) ||
+        String(p.id) === cleanSlug ||
+        p.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") === cleanSlug
+    ) || null;
 }
 
 // ================= Mini Projects =================
 export async function getMiniProjects() {
-    const data = await fetchAllData();
-    return data.miniProjects || [];
+    return portfolioData.miniProjects || [];
+}
+
+// ================= Internships =================
+export async function getInternships() {
+    return portfolioData.internships || [];
 }
 
 // ================= Services =================
-
 export async function getServices() {
-    const data = await fetchAllData();
-    return data.services || [];
-
+    return portfolioData.services || [];
 }
 
 // ================= Certificates =================
 export async function getCertificates() {
-    const data = await fetchAllData();
-    return data.certificates || [];
-
+    return portfolioData.certificates || [];
 }
 
 // ================= Blog =================
 export async function getBlogs() {
-    const data = await fetchAllData();
-    return data.blogs || [];
+    return portfolioData.blogs || [];
 }
 
 // ================= Testimonials =================
 export async function getTestimonials() {
-    const data = await fetchAllData();
-    return data.testimonials || [];
+    return portfolioData.testimonials || [];
 }
 
 // ================= Contact =================
 export async function getContact() {
-    const data = await fetchAllData();
-    return data.contact || {};
+    return portfolioData.contact || {};
 }
 
 // ================= Footer =================
 export async function getFooter() {
-    const data = await fetchAllData();
-    return data.footer || {};
+    return portfolioData.footer || {};
 }
+
+export default portfolioData;

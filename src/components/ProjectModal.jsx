@@ -42,19 +42,25 @@ export default function ProjectModal({
 
 
     return (
-
-        <div className="project-modal" onClick={onClose}>
+        <div
+            className="project-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label={project.title}
+            onClick={onClose}
+        >
             <div
                 className="project-modal-content"
                 onClick={(e) => e.stopPropagation()}
             >
-
-                <span
+                <button
+                    type="button"
                     className="close-modal"
+                    aria-label="Close project modal"
                     onClick={onClose}
                 >
                     &times;
-                </span>
+                </button>
 
                 <h2>
 
@@ -85,6 +91,7 @@ export default function ProjectModal({
 
                             <video
                                 controls
+                                preload="metadata"
                                 width="100%"
                                 style={{
                                     borderRadius: "12px"

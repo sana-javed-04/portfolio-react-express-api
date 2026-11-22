@@ -23,8 +23,6 @@ export default function Projects() {
 
             try {
 
-                await new Promise(resolve => setTimeout(resolve, 2000));
-
                 const data = await getProjects();
 
                 setProjects(data);
@@ -50,66 +48,39 @@ export default function Projects() {
     }, []);
 
     const categories = [
-
         "All",
-
-        ...new Set(
-
-            projects.map(project => project.category)
-
-        )
-
+        ...new Set(projects.map(project => project.category).filter(Boolean))
     ];
-    const technologies = [
 
-        "All",
+    const allTechs = new Set();
+    projects.forEach((p) => {
+        if (p.technology) allTechs.add(p.technology);
+        if (Array.isArray(p.techStack)) {
+            p.techStack.forEach((t) => allTechs.add(t));
+        }
+    });
+    const technologies = ["All", ...Array.from(allTechs)];
 
-        ...new Set(
-
-            projects.map(project => project.technology)
-
-        )
-
-    ];
     const filteredProjects = projects.filter(project => {
-
+        const q = search.toLowerCase().trim();
         const matchesSearch =
-
-            project.title
-                .toLowerCase()
-                .includes(search.toLowerCase())
-
-            ||
-
-            project.description
-                .toLowerCase()
-                .includes(search.toLowerCase());
+            !q ||
+            (project.title && project.title.toLowerCase().includes(q)) ||
+            (project.description && project.description.toLowerCase().includes(q)) ||
+            (project.shortDescription && project.shortDescription.toLowerCase().includes(q)) ||
+            (project.fullDescription && project.fullDescription.toLowerCase().includes(q)) ||
+            (project.projectType && project.projectType.toLowerCase().includes(q)) ||
+            (Array.isArray(project.techStack) && project.techStack.some((t) => t.toLowerCase().includes(q)));
 
         const matchesCategory =
-
-            category === "All"
-
-            ||
-
-            project.category === category;
+            category === "All" || project.category === category;
 
         const matchesTechnology =
+            technology === "All" ||
+            project.technology === technology ||
+            (Array.isArray(project.techStack) && project.techStack.includes(technology));
 
-            technology === "All"
-
-            ||
-
-            project.technology === technology;
-        return (
-
-            matchesSearch &&
-
-            matchesCategory &&
-
-            matchesTechnology
-
-        );
-
+        return matchesSearch && matchesCategory && matchesTechnology;
     });
 
     if (loading) {
