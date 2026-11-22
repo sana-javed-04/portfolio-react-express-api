@@ -5,8 +5,8 @@ export default function ContactPage() {
     return (
         <div style={{ paddingTop: "70px", minHeight: "85vh" }}>
             <SEO
-                title="Contact"
-                description="Get in touch with Sana Javed for frontend development roles, remote internships, freelance opportunities, and technical collaborations."
+                title="Contact — Full-Stack Web Developer"
+                description="Get in touch with Sana Javed for full-stack web engineering roles, software development opportunities, and technical collaborations."
                 canonical="/contact"
             />
             <Contact />

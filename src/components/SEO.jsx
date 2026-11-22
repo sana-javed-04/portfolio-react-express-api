@@ -8,10 +8,10 @@ export default function SEO({
     ogImage = "/images/og-preview.png",
     schema
 }) {
-    const siteTitle = "Sana Javed | Frontend & WordPress Developer";
+    const siteTitle = "Sana Javed | Full-Stack Web Developer";
     const fullTitle = title ? `${title} | Sana Javed` : siteTitle;
     const defaultDesc =
-        "Frontend Developer passionate about building modern, responsive, high-performance web applications with clean UI, smooth animations, and professional user experiences.";
+        "Full-Stack Web Developer passionate about engineering scalable, responsive web applications from database to interface with React, Node.js, Express, and MongoDB.";
     const metaDescription = description || defaultDesc;
     const siteUrl = "https://portfolio-react-express-api.vercel.app";
     const canonicalUrl = canonical ? `${siteUrl}${canonical}` : siteUrl;
