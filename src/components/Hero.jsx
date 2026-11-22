@@ -3,15 +3,20 @@ import { Link } from "react-router-dom";
 import { FiDownload, FiArrowRight, FiDatabase, FiServer, FiLayout, FiCheckCircle } from "react-icons/fi";
 import { FaReact, FaNodeJs, FaGitAlt } from "react-icons/fa";
 import { SiMongodb, SiExpress, SiJavascript, SiVercel } from "react-icons/si";
-import { getProfile } from "../api/portfolioApi";
+import { getProfile, getHeroStats } from "../api/portfolioApi";
 
 export default function Hero() {
     const [profile, setProfile] = useState(null);
+    const [stats, setStats] = useState(null);
 
     useEffect(() => {
         async function loadHeroData() {
-            const profileData = await getProfile();
+            const [profileData, statsData] = await Promise.all([
+                getProfile(),
+                getHeroStats()
+            ]);
             setProfile(profileData);
+            setStats(statsData);
         }
         loadHeroData();
     }, []);
@@ -19,6 +24,7 @@ export default function Hero() {
     const headline = profile?.headline || "I'm Sana Javed, a Full-Stack Web Developer engineering modern web applications from responsive frontend interfaces to secure backend APIs and databases.";
     const avatar = profile?.avatar || "/images/hero.webp";
     const cvUrl = profile?.cvUrl || "/images/Sana-Javed-CV.pdf";
+    const completedCount = stats?.completedProjects || "20+";
 
     return (
         <section id="hero" className="editorial-hero">
@@ -90,7 +96,7 @@ export default function Hero() {
                                 </div>
                                 <div className="badge-card-text">
                                     <strong>Production-Tested</strong>
-                                    <span>20+ Deployed Apps</span>
+                                    <span>{completedCount} Deployed Apps</span>
                                 </div>
                             </div>
                         </div>
@@ -100,7 +106,7 @@ export default function Hero() {
                 {/* Technical Metrics Strip */}
                 <div className="hero-metrics-strip" data-aos="fade-up" data-aos-delay="200">
                     <div className="metric-box">
-                        <span className="metric-value">20+</span>
+                        <span className="metric-value">{completedCount}</span>
                         <span className="metric-label">Completed Applications</span>
                     </div>
                     <div className="metric-box">

@@ -13,6 +13,7 @@ export default function HomePage() {
     const [about, setAbout] = useState(null);
     const [featuredProjects, setFeaturedProjects] = useState([]);
     const [internships, setInternships] = useState([]);
+    const [totalProjectsCount, setTotalProjectsCount] = useState(0);
 
     useEffect(() => {
         async function loadHomeData() {
@@ -26,6 +27,7 @@ export default function HomePage() {
 
             // Prioritize the 3 flagship projects (ShareShelf, HissaClub, Scentsation)
             const all = projectsData || [];
+            setTotalProjectsCount(all.length);
             const flagships = all.filter((p) =>
                 p.slug === "shareshelf" ||
                 p.slug === "hissaclub" ||
@@ -197,7 +199,7 @@ export default function HomePage() {
                             </p>
                         </div>
                         <Link to="/projects" className="desktop-view-all-link">
-                            View All 20+ Projects <FaArrowRight />
+                            View All {totalProjectsCount ? `${totalProjectsCount}+` : "20+"} Projects <FaArrowRight />
                         </Link>
                     </div>
 
