@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="book1Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="book2Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="book3Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="book4Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#6d28d9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="800" height="500" fill="url(#bgGrad)"/>
+  
+  <!-- Subtle Grid Pattern -->
+  <g stroke="#ffffff" stroke-opacity="0.04" stroke-width="1">
+    <line x1="0" y1="100" x2="800" y2="100"/>
+    <line x1="0" y1="200" x2="800" y2="200"/>
+    <line x1="0" y1="300" x2="800" y2="300"/>
+    <line x1="0" y1="400" x2="800" y2="400"/>
+    <line x1="160" y1="0" x2="160" y2="500"/>
+    <line x1="320" y1="0" x2="320" y2="500"/>
+    <line x1="480" y1="0" x2="480" y2="500"/>
+    <line x1="640" y1="0" x2="640" y2="500"/>
+  </g>
+
+  <!-- Application Window Frame Mockup -->
+  <g transform="translate(60, 45)">
+    <!-- Window Border & Shadow -->
+    <rect width="680" height="410" rx="14" fill="#131b2e" stroke="#2dd4bf" stroke-opacity="0.3" stroke-width="1.5"/>
+    
+    <!-- Top Bar -->
+    <rect width="680" height="42" rx="14" fill="#0d1322"/>
+    <rect y="30" width="680" height="12" fill="#0d1322"/>
+    <line x1="0" y1="42" x2="680" y2="42" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+    
+    <!-- Window Controls -->
+    <circle cx="24" cy="21" r="5" fill="#ef4444"/>
+    <circle cx="40" cy="21" r="5" fill="#f59e0b"/>
+    <circle cx="56" cy="21" r="5" fill="#10b981"/>
+    
+    <!-- Brand / Title in Header -->
+    <text x="80" y="26" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="700" font-size="14" fill="#f8fafc">
+      ShareShelf <tspan fill="#2dd4bf" font-weight="400">| Community Resource Hub</tspan>
+    </text>
+
+    <!-- Search Mockup in Header -->
+    <rect x="420" y="10" width="230" height="22" rx="6" fill="#1e293b" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="435" y="25" font-family="system-ui, sans-serif" font-size="10" fill="#94a3b8">Search books, authors, genres...</text>
+
+    <!-- Sub-header Banner -->
+    <rect x="30" y="65" width="620" height="60" rx="8" fill="#1a243b" stroke="#ffffff" stroke-opacity="0.05"/>
+    <text x="50" y="93" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="700" font-size="16" fill="#f8fafc">
+      Discover &amp; Share Books in Your Local Community
+    </text>
+    <text x="50" y="112" font-family="system-ui, sans-serif" font-size="11" fill="#94a3b8">
+      Peer-to-peer book exchange platform powered by React, Node.js &amp; MongoDB
+    </text>
+    <rect x="520" y="78" width="110" height="32" rx="6" fill="url(#accentGrad)"/>
+    <text x="575" y="98" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="700" font-size="11" fill="#090d16" text-anchor="middle">+ Share a Book</text>
+
+    <!-- Category Filter Pills -->
+    <g transform="translate(30, 140)">
+      <rect width="60" height="24" rx="12" fill="#2dd4bf" fill-opacity="0.15" stroke="#2dd4bf" stroke-width="1"/>
+      <text x="30" y="16" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#2dd4bf" text-anchor="middle">All Books</text>
+
+      <rect x="70" width="90" height="24" rx="12" fill="#1e293b" stroke="#ffffff" stroke-opacity="0.08"/>
+      <text x="115" y="16" font-family="system-ui, sans-serif" font-size="10" fill="#cbd5e1" text-anchor="middle">Computer Science</text>
+
+      <rect x="170" width="60" height="24" rx="12" fill="#1e293b" stroke="#ffffff" stroke-opacity="0.08"/>
+      <text x="200" y="16" font-family="system-ui, sans-serif" font-size="10" fill="#cbd5e1" text-anchor="middle">Fiction</text>
+
+      <rect x="240" width="65" height="24" rx="12" fill="#1e293b" stroke="#ffffff" stroke-opacity="0.08"/>
+      <text x="272" y="16" font-family="system-ui, sans-serif" font-size="10" fill="#cbd5e1" text-anchor="middle">Academic</text>
+
+      <rect x="315" width="80" height="24" rx="12" fill="#1e293b" stroke="#ffffff" stroke-opacity="0.08"/>
+      <text x="355" y="16" font-family="system-ui, sans-serif" font-size="10" fill="#cbd5e1" text-anchor="middle">Self Help</text>
+    </g>
+
+    <!-- Book Grid Showcase (4 Cards) -->
+    <!-- Card 1 -->
+    <g transform="translate(30, 180)">
+      <rect width="140" height="205" rx="8" fill="#162035" stroke="#ffffff" stroke-opacity="0.06"/>
+      <rect x="15" y="12" width="110" height="115" rx="5" fill="url(#book1Grad)"/>
+      <text x="70" y="65" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="700" font-size="12" fill="#ffffff" text-anchor="middle">Clean Code</text>
+      <text x="70" y="82" font-family="system-ui, sans-serif" font-size="9" fill="#bfdbfe" text-anchor="middle">Robert C. Martin</text>
+      
+      <text x="15" y="145" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#f8fafc">Clean Code</text>
+      <text x="15" y="160" font-family="system-ui, sans-serif" font-size="9" fill="#94a3b8">Status: Available</text>
+      <rect x="15" y="172" width="110" height="22" rx="4" fill="#2dd4bf" fill-opacity="0.2" stroke="#2dd4bf" stroke-width="0.8"/>
+      <text x="70" y="187" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#2dd4bf" text-anchor="middle">Request Borrow</text>
+    </g>
+
+    <!-- Card 2 -->
+    <g transform="translate(190, 180)">
+      <rect width="140" height="205" rx="8" fill="#162035" stroke="#ffffff" stroke-opacity="0.06"/>
+      <rect x="15" y="12" width="110" height="115" rx="5" fill="url(#book2Grad)"/>
+      <text x="70" y="65" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="700" font-size="11" fill="#ffffff" text-anchor="middle">Designing Data</text>
+      <text x="70" y="82" font-family="system-ui, sans-serif" font-size="9" fill="#a7f3d0" text-anchor="middle">M. Kleppmann</text>
+      
+      <text x="15" y="145" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#f8fafc">Intensive Apps</text>
+      <text x="15" y="160" font-family="system-ui, sans-serif" font-size="9" fill="#2dd4bf">Status: Available</text>
+      <rect x="15" y="172" width="110" height="22" rx="4" fill="#2dd4bf" fill-opacity="0.2" stroke="#2dd4bf" stroke-width="0.8"/>
+      <text x="70" y="187" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#2dd4bf" text-anchor="middle">Request Borrow</text>
+    </g>
+
+    <!-- Card 3 -->
+    <g transform="translate(350, 180)">
+      <rect width="140" height="205" rx="8" fill="#162035" stroke="#ffffff" stroke-opacity="0.06"/>
+      <rect x="15" y="12" width="110" height="115" rx="5" fill="url(#book3Grad)"/>
+      <text x="70" y="65" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="700" font-size="12" fill="#ffffff" text-anchor="middle">Refactoring</text>
+      <text x="70" y="82" font-family="system-ui, sans-serif" font-size="9" fill="#fed7aa" text-anchor="middle">Martin Fowler</text>
+      
+      <text x="15" y="145" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#f8fafc">Refactoring</text>
+      <text x="15" y="160" font-family="system-ui, sans-serif" font-size="9" fill="#f59e0b">Status: On Borrow</text>
+      <rect x="15" y="172" width="110" height="22" rx="4" fill="#334155"/>
+      <text x="70" y="187" font-family="system-ui, sans-serif" font-size="10" fill="#94a3b8" text-anchor="middle">Waitlist (1)</text>
+    </g>
+
+    <!-- Card 4 -->
+    <g transform="translate(510, 180)">
+      <rect width="140" height="205" rx="8" fill="#162035" stroke="#ffffff" stroke-opacity="0.06"/>
+      <rect x="15" y="12" width="110" height="115" rx="5" fill="url(#book4Grad)"/>
+      <text x="70" y="65" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="700" font-size="11" fill="#ffffff" text-anchor="middle">System Design</text>
+      <text x="70" y="82" font-family="system-ui, sans-serif" font-size="9" fill="#ddd6fe" text-anchor="middle">Alex Xu</text>
+      
+      <text x="15" y="145" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#f8fafc">Interview Vol 1</text>
+      <text x="15" y="160" font-family="system-ui, sans-serif" font-size="9" fill="#2dd4bf">Status: Available</text>
+      <rect x="15" y="172" width="110" height="22" rx="4" fill="#2dd4bf" fill-opacity="0.2" stroke="#2dd4bf" stroke-width="0.8"/>
+      <text x="70" y="187" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#2dd4bf" text-anchor="middle">Request Borrow</text>
+    </g>
+  </g>
+
+  <!-- Technical Specs Pill in Corner -->
+  <g transform="translate(530, 465)">
+    <rect width="210" height="22" rx="6" fill="#0d1322" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="105" y="15" font-family="'Courier New', monospace" font-size="9" font-weight="700" fill="#38bdf8" text-anchor="middle">
+      MERN STACK • REST API • JWT
+    </text>
+  </g>
+</svg>

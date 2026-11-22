@@ -5,21 +5,19 @@ import {
     FaPalette,
     FaServer,
     FaBolt,
-    FaMobileAlt
-
+    FaMobileAlt,
+    FaCloud
 } from "react-icons/fa";
 
 export default function ServiceCard({ service }) {
-
     const icons = {
-
         code: <FaCode />,
         wordpress: <FaWordpress />,
         palette: <FaPalette />,
         server: <FaServer />,
         bolt: <FaBolt />,
-        mobile: <FaMobileAlt />
-
+        mobile: <FaMobileAlt />,
+        cloud: <FaCloud />
     };
 
     return (

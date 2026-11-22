@@ -1,59 +1,41 @@
+import { useEffect, useState } from "react";
 import {
     FaHtml5,
     FaWordpress,
     FaMobileAlt,
-    FaCodeBranch,
+    FaGitAlt,
     FaCloud,
-    FaChartLine
+    FaServer,
+    FaShieldAlt,
+    FaLayerGroup
 } from "react-icons/fa";
-
-import { useEffect, useState } from "react";
 import { getSkills } from "../api/portfolioApi";
 
 export default function Skills() {
-
     const [skills, setSkills] = useState([]);
     const [loading, setLoading] = useState(true);
-    const [animatedCards, setAnimatedCards] = useState([]);
     const [error, setError] = useState("");
 
     useEffect(() => {
-
         async function loadSkills() {
-
             try {
-
                 const data = await getSkills();
-
-                setSkills(data);
-
+                setSkills(data || []);
             } catch (err) {
-
                 setError(err.message);
-
             } finally {
-
                 setLoading(false);
-
             }
-
         }
-
         loadSkills();
-
     }, []);
-
-
 
     if (loading) {
         return (
-            <section className="section skills-section" >
-                <div className="loading-container">
-
-                    <div className="spinner"></div>
-
-                    <h3>Loading Skills...</h3>
-
+            <section className="section skills-section">
+                <div className="container" style={{ textAlign: "center" }}>
+                    <div className="editorial-spinner"></div>
+                    <p className="loading-label">Loading Engineering Stack...</p>
                 </div>
             </section>
         );
@@ -62,162 +44,65 @@ export default function Skills() {
     if (error) {
         return (
             <section className="section skills-section">
-
                 <div className="container">
-
-                    <h2>{error}</h2>
-
+                    <h2 className="editorial-section-title">{error}</h2>
                 </div>
-
             </section>
         );
     }
 
-    const icons = {
+    const iconMap = {
         html5: <FaHtml5 />,
-        wordpress: <FaWordpress />,
-        mobile: <FaMobileAlt />,
-        git: <FaCodeBranch />,
+        server: <FaServer />,
         cloud: <FaCloud />,
-        seo: <FaChartLine />
+        seo: <FaShieldAlt />,
+        git: <FaGitAlt />,
+        mobile: <FaMobileAlt />,
+        wordpress: <FaWordpress />,
+        layer: <FaLayerGroup />
     };
 
     return (
-
-        <section
-            id="skills"
-            className="section skills-section" data-aos="fade-up"
-        >
-
+        <section id="skills" className="section editorial-skills-section" data-aos="fade-up">
             <div className="container">
+                <div className="section-eyebrow-center">CORE COMPETENCIES</div>
+                <h2 className="editorial-section-title text-center">Technical Expertise &amp; Full-Stack Capabilities</h2>
+                <p className="section-subtitle text-center max-w-700">
+                    A comprehensive toolset spanning client interfaces, server-side business logic, databases, security protocols, and cloud deployments.
+                </p>
 
-                <h2 className="section-title">
-
-                    Technical Expertise
-
-                </h2>
-
-                <div className="skills-grid">
-
-                    {
-
-                        skills.map(skill => (
-
-                            <div
-                                className="skill-card"
-                                data-aos="zoom-in"
-                                key={skill.id}
-                                ref={(el) => {
-
-                                    if (!el) return;
-
-                                    const observer = new IntersectionObserver(
-
-                                        ([entry]) => {
-
-                                            if (entry.isIntersecting) {
-
-                                                setAnimatedCards((prev) =>
-
-                                                    prev.includes(skill.id)
-
-                                                        ? prev
-
-                                                        : [...prev, skill.id]
-
-                                                );
-
-                                                observer.disconnect();
-
-                                            }
-
-                                        },
-
-                                        {
-
-                                            threshold: 0.5
-
-                                        }
-
-                                    );
-
-                                    observer.observe(el);
-
-                                }}
-                            >
-
-                                <div className="skill-icon">
-
-                                    {icons[skill.icon]}
-
-                                </div>
-
-                                <h3>{skill.title}</h3>
-
-                                <p>{skill.desc}</p>
-
-                                <div className="skill-progress">
-
-                                    <div className="progress-info">
-
-                                        <span>
-
-                                            Proficiency
-
-                                        </span>
-
-                                        <span>
-
-                                            {skill.percent}%
-
-                                        </span>
-
-                                    </div>
-
-                                    <div className="progress-bar">
-
-                                        <div
-
-                                            className="progress-fill"
-
-                                            style={{
-
-                                                width: animatedCards.includes(skill.id)
-                                                    ? `${skill.percent}%`
-                                                    : "0%"
-
-                                            }}
-
-                                        ></div>
-
-                                    </div>
-
-                                </div>
-
-                                <span
-                                    className={
-                                        skill.level === "Advanced"
-                                            ? "skill-level advanced"
-                                            : "skill-level intermediate"
-                                    }
-                                >
-
-                                    {skill.level}
-
+                <div className="skills-editorial-grid">
+                    {skills.map((skill) => (
+                        <div key={skill.id} className="skill-editorial-card" data-aos="fade-up">
+                            <div className="skill-card-top">
+                                <span className="skill-icon-wrap">
+                                    {iconMap[skill.icon] || <FaLayerGroup />}
                                 </span>
-
+                                {skill.level && (
+                                    <span className="skill-proficiency-badge">{skill.level}</span>
+                                )}
                             </div>
 
-                        ))
+                            <h3 className="skill-title">{skill.title}</h3>
+                            <p className="skill-description">{skill.desc}</p>
 
-                    }
-
+                            <div className="skill-progress-wrap">
+                                <div className="progress-track">
+                                    <div
+                                        className="progress-fill"
+                                        style={{ width: `${skill.percent || 85}%` }}
+                                        role="progressbar"
+                                        aria-valuenow={skill.percent || 85}
+                                        aria-valuemin="0"
+                                        aria-valuemax="100"
+                                    ></div>
+                                </div>
+                                <span className="skill-percent-label">{skill.percent || 85}% Mastery</span>
+                            </div>
+                        </div>
+                    ))}
                 </div>
-
             </div>
-
         </section>
-
     );
-
 }

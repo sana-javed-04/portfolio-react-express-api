@@ -1,134 +1,136 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { FiDownload } from "react-icons/fi";
-import { getProfile, getHeroStats } from "../api/portfolioApi";
+import { FiDownload, FiArrowRight, FiDatabase, FiServer, FiLayout, FiCheckCircle } from "react-icons/fi";
+import { FaReact, FaNodeJs, FaGitAlt } from "react-icons/fa";
+import { SiMongodb, SiExpress, SiJavascript, SiVercel } from "react-icons/si";
+import { getProfile } from "../api/portfolioApi";
 
-function Hero() {
+export default function Hero() {
     const [profile, setProfile] = useState(null);
-    const [heroStats, setHeroStats] = useState(null);
-    const [stats, setStats] = useState({
-        repos: 8,
-        ui: 0
-    });
 
     useEffect(() => {
-        async function loadData() {
-            const [profileData, statsData] = await Promise.all([
-                getProfile(),
-                getHeroStats()
-            ]);
+        async function loadHeroData() {
+            const profileData = await getProfile();
             setProfile(profileData);
-            setHeroStats(statsData);
-            if (statsData?.defaultRepos) {
-                setStats(prev => ({ ...prev, repos: statsData.defaultRepos }));
-            }
         }
-        loadData();
+        loadHeroData();
     }, []);
 
-    useEffect(() => {
-        async function loadGithub() {
-            try {
-                const res = await fetch(
-                    "https://api.github.com/users/sana-javed-04/repos"
-                );
-                if (!res.ok) return;
-                const data = await res.json();
-                if (Array.isArray(data)) {
-                    setStats(prev => ({
-                        ...prev,
-                        repos: data.length,
-                        ui: data.filter(repo =>
-                            repo.name?.toLowerCase().includes("ui")
-                        ).length
-                    }));
-                }
-            } catch {
-                // Silently fallback to heroStats.defaultRepos
-            }
-        }
-
-        loadGithub();
-    }, []);
-
-    const badge = profile?.badge || "Frontend Developer • WordPress Expert";
-    const headline = profile?.headline || "I'm Sana Javed, a frontend developer focused on building responsive, high-performance websites with clean code, beautiful UI and smooth user experiences.";
+    const headline = profile?.headline || "I'm Sana Javed, a Full-Stack Web Developer engineering modern web applications from responsive frontend interfaces to secure backend APIs and databases.";
     const avatar = profile?.avatar || "/images/hero.webp";
     const cvUrl = profile?.cvUrl || "/images/Sana-Javed-CV.pdf";
-    const uiBuilds = heroStats?.uiBuilds || "10+";
-    const passion = heroStats?.passion || "100%";
 
     return (
-        <section id="home" className="hero">
-            <div className="container hero-grid">
-                <div className="hero-left" data-aos="fade-right">
-                    <p className="hero-badge">
-                        {badge}
-                    </p>
+        <section id="hero" className="editorial-hero">
+            <div className="container hero-container">
+                {/* Status Indicator */}
+                <div className="hero-status-pill" data-aos="fade-down">
+                    <span className="status-dot"></span>
+                    <span className="status-text">AVAILABLE FOR FULL-STACK ROLES &amp; HIGH-IMPACT PROJECTS</span>
+                </div>
 
-                    <h1>
-                        Building Modern <span>Web Experiences</span>
-                    </h1>
+                {/* Hero Grid */}
+                <div className="hero-main-grid">
+                    <div className="hero-content" data-aos="fade-right">
+                        <span className="hero-eyebrow">FULL-STACK WEB DEVELOPER</span>
+                        <h1 className="hero-heading">
+                            Engineering Scalable Web Apps from <span className="highlight-text">Database to Interface</span>
+                        </h1>
+                        <p className="hero-description">
+                            {headline}
+                        </p>
 
-                    <p className="hero-text">
-                        {headline}
-                    </p>
+                        <div className="hero-cta-group">
+                            <Link to="/projects" className="btn-primary-action">
+                                <span>Explore Projects</span>
+                                <FiArrowRight className="action-icon" />
+                            </Link>
 
-                    <div className="hero-buttons" data-aos="fade-up" data-aos-delay="350">
-                        <Link to="/projects" className="btn primary-btn">
-                            View Projects
-                        </Link>
+                            <a
+                                href={cvUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="btn-secondary-action"
+                            >
+                                <FiDownload className="action-icon" />
+                                <span>Engineering Resume</span>
+                            </a>
+                        </div>
 
-                        <a
-                            href={cvUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="btn secondary-btn"
-                        >
-                            <FiDownload />
-                            Download CV
-                        </a>
-
-                        <Link to="/contact" className="btn secondary-btn">
-                            Hire Me
-                        </Link>
+                        {/* Engineering Core Badges */}
+                        <div className="hero-core-pillars">
+                            <div className="pillar-item">
+                                <FiLayout className="pillar-icon" />
+                                <span>React &amp; Modern UI</span>
+                            </div>
+                            <div className="pillar-item">
+                                <FiServer className="pillar-icon" />
+                                <span>Node &amp; Express APIs</span>
+                            </div>
+                            <div className="pillar-item">
+                                <FiDatabase className="pillar-icon" />
+                                <span>MongoDB &amp; Data Models</span>
+                            </div>
+                        </div>
                     </div>
 
-                    <div className="hero-stats" data-aos="fade-up" data-aos-delay="500">
-                        <div className="stat-box">
-                            <h3>{stats.repos}+</h3>
-                            <p>Projects</p>
-                        </div>
-
-                        <div className="stat-box">
-                            <h3>{uiBuilds}</h3>
-                            <p>UI Builds</p>
-                        </div>
-
-                        <div className="stat-box">
-                            <h3>{passion}</h3>
-                            <p>Passion</p>
+                    <div className="hero-media" data-aos="fade-left">
+                        <div className="media-frame">
+                            <img
+                                src={avatar}
+                                alt="Sana Javed — Full-Stack Web Developer"
+                                width="440"
+                                height="440"
+                                className="hero-avatar-image"
+                                loading="eager"
+                            />
+                            <div className="media-badge-card">
+                                <div className="badge-card-icon">
+                                    <FiCheckCircle />
+                                </div>
+                                <div className="badge-card-text">
+                                    <strong>Production-Tested</strong>
+                                    <span>20+ Deployed Apps</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <div className="hero-right" data-aos="fade-left" data-aos-delay="200">
-                    <div className="profile-card">
-                        <img
-                            src={avatar}
-                            alt="Sana Javed"
-                            className="profile-image"
-                            width="500"
-                            height="350"
-                            loading="eager"
-                            fetchPriority="high"
-                            decoding="async"
-                        />
+                {/* Technical Metrics Strip */}
+                <div className="hero-metrics-strip" data-aos="fade-up" data-aos-delay="200">
+                    <div className="metric-box">
+                        <span className="metric-value">20+</span>
+                        <span className="metric-label">Completed Applications</span>
+                    </div>
+                    <div className="metric-box">
+                        <span className="metric-value">MERN</span>
+                        <span className="metric-label">Full-Stack Architecture</span>
+                    </div>
+                    <div className="metric-box">
+                        <span className="metric-value">RESTful</span>
+                        <span className="metric-label">APIs &amp; Database Modeling</span>
+                    </div>
+                    <div className="metric-box">
+                        <span className="metric-value">100%</span>
+                        <span className="metric-label">Responsive &amp; Accessible</span>
+                    </div>
+                </div>
+
+                {/* Tech Stack Marquee Bar */}
+                <div className="tech-strip-wrapper" data-aos="fade-up" data-aos-delay="300">
+                    <span className="tech-strip-title">CORE TECHNOLOGIES:</span>
+                    <div className="tech-strip-items">
+                        <div className="tech-item"><FaReact className="tech-icon react-icon" /> <span>React.js</span></div>
+                        <div className="tech-item"><FaNodeJs className="tech-icon node-icon" /> <span>Node.js</span></div>
+                        <div className="tech-item"><SiExpress className="tech-icon express-icon" /> <span>Express.js</span></div>
+                        <div className="tech-item"><SiMongodb className="tech-icon mongo-icon" /> <span>MongoDB</span></div>
+                        <div className="tech-item"><SiJavascript className="tech-icon js-icon" /> <span>JavaScript (ES6+)</span></div>
+                        <div className="tech-item"><FaGitAlt className="tech-icon git-icon" /> <span>Git &amp; GitHub</span></div>
+                        <div className="tech-item"><SiVercel className="tech-icon vercel-icon" /> <span>Vercel Cloud</span></div>
                     </div>
                 </div>
             </div>
         </section>
     );
 }
-
-export default Hero;

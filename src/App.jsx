@@ -19,20 +19,20 @@ function App() {
     return (
         <>
             <Helmet>
-                <title>Sana Javed | Frontend Developer</title>
+                <title>Sana Javed | Full-Stack Web Developer</title>
                 <meta
                     name="description"
-                    content="Professional Frontend Developer Portfolio built with React.js showcasing projects, skills, blogs, testimonials and contact information."
+                    content="Full-Stack Web Developer Portfolio built with React.js and Node.js showcasing full-stack projects, RESTful APIs, database architectures, and engineering case studies."
                 />
                 <meta
                     name="keywords"
-                    content="Frontend Developer, React Developer, JavaScript, HTML, CSS, Portfolio"
+                    content="Full-Stack Developer, React Developer, Node.js, Express, MongoDB, REST APIs, JavaScript, Portfolio"
                 />
                 <meta name="author" content="Sana Javed" />
-                <meta property="og:title" content="Sana Javed | Frontend Developer" />
+                <meta property="og:title" content="Sana Javed | Full-Stack Web Developer" />
                 <meta
                     property="og:description"
-                    content="Professional React Portfolio showcasing projects, skills and experience."
+                    content="Full-Stack Web Developer engineering modern web applications from database architecture to responsive user interfaces."
                 />
                 <meta property="og:type" content="website" />
             </Helmet>

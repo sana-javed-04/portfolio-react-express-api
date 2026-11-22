@@ -40,6 +40,24 @@
 
   <!-- Project Detail Routes -->
   <url>
+    <loc>https://portfolio-react-express-api.vercel.app/projects/shareshelf</loc>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-react-express-api.vercel.app/projects/hissaclub</loc>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-react-express-api.vercel.app/projects/scentsation-perfume-ecommerce</loc>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://portfolio-react-express-api.vercel.app/projects/autolux-car-dealership</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>

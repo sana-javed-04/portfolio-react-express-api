@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import ThemeToggle from "./ThemeToggle";
 
-function Navbar() {
+export default function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const location = useLocation();
@@ -19,8 +19,8 @@ function Navbar() {
     useEffect(() => {
         function handleClick(e) {
             if (
-                !e.target.closest(".navbar") &&
-                !e.target.closest(".menu-btn")
+                !e.target.closest(".editorial-navbar") &&
+                !e.target.closest(".mobile-toggle-btn")
             ) {
                 setMenuOpen(false);
             }
@@ -33,7 +33,7 @@ function Navbar() {
     // Track scroll for sticky navbar shadow/background
     useEffect(() => {
         function handleNavbar() {
-            setScrolled(window.scrollY > 30);
+            setScrolled(window.scrollY > 20);
         }
 
         window.addEventListener("scroll", handleNavbar);
@@ -43,30 +43,20 @@ function Navbar() {
     const closeMenu = () => setMenuOpen(false);
 
     return (
-        <header className={scrolled ? "header scrolled" : "header"}>
-            <div className="container nav-wrapper">
-                <Link to="/" className="logo" onClick={closeMenu}>
-                    Sana<span>Javed</span>
+        <header className={scrolled ? "site-header header-scrolled" : "site-header"}>
+            <div className="container nav-container">
+                <Link to="/" className="brand-logo" onClick={closeMenu}>
+                    <span className="brand-name">Sana Javed</span>
+                    <span className="brand-role-badge">FULL-STACK</span>
                 </Link>
 
-                <ThemeToggle />
-
-                <button
-                    className="menu-btn"
-                    aria-label="Open Menu"
-                    aria-expanded={menuOpen}
-                    onClick={() => setMenuOpen(!menuOpen)}
-                >
-                    {menuOpen ? "✕" : "☰"}
-                </button>
-
-                <nav className={menuOpen ? "navbar active" : "navbar"}>
-                    <ul className="nav-links">
+                <nav className={menuOpen ? "editorial-navbar nav-open" : "editorial-navbar"} aria-label="Main Navigation">
+                    <ul className="nav-menu-list">
                         <li>
                             <Link
                                 to="/"
                                 onClick={closeMenu}
-                                className={isHomeActive ? "nav-link active" : "nav-link"}
+                                className={isHomeActive ? "nav-link active-link" : "nav-link"}
                             >
                                 Home
                             </Link>
@@ -76,7 +66,7 @@ function Navbar() {
                             <Link
                                 to="/about"
                                 onClick={closeMenu}
-                                className={isAboutActive ? "nav-link active" : "nav-link"}
+                                className={isAboutActive ? "nav-link active-link" : "nav-link"}
                             >
                                 About
                             </Link>
@@ -86,7 +76,7 @@ function Navbar() {
                             <Link
                                 to="/projects"
                                 onClick={closeMenu}
-                                className={isProjectsActive ? "nav-link active" : "nav-link"}
+                                className={isProjectsActive ? "nav-link active-link" : "nav-link"}
                             >
                                 Projects
                             </Link>
@@ -96,7 +86,7 @@ function Navbar() {
                             <Link
                                 to="/experience"
                                 onClick={closeMenu}
-                                className={isExperienceActive ? "nav-link active" : "nav-link"}
+                                className={isExperienceActive ? "nav-link active-link" : "nav-link"}
                             >
                                 Experience
                             </Link>
@@ -106,7 +96,7 @@ function Navbar() {
                             <Link
                                 to="/certificates"
                                 onClick={closeMenu}
-                                className={isCertificatesActive ? "nav-link active" : "nav-link"}
+                                className={isCertificatesActive ? "nav-link active-link" : "nav-link"}
                             >
                                 Certificates
                             </Link>
@@ -116,16 +106,31 @@ function Navbar() {
                             <Link
                                 to="/contact"
                                 onClick={closeMenu}
-                                className={isContactActive ? "nav-link active" : "nav-link"}
+                                className={isContactActive ? "nav-link active-link" : "nav-link"}
                             >
                                 Contact
                             </Link>
                         </li>
                     </ul>
                 </nav>
+
+                <div className="nav-actions">
+                    <ThemeToggle />
+
+                    <Link to="/contact" className="nav-cta-btn">
+                        Get In Touch
+                    </Link>
+
+                    <button
+                        className="mobile-toggle-btn"
+                        aria-label={menuOpen ? "Close menu" : "Open menu"}
+                        aria-expanded={menuOpen}
+                        onClick={() => setMenuOpen(!menuOpen)}
+                    >
+                        {menuOpen ? "✕" : "☰"}
+                    </button>
+                </div>
             </div>
         </header>
     );
 }
-
-export default Navbar;

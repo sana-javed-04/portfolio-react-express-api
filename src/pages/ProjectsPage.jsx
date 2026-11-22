@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
+import { FaSearch, FaLayerGroup } from "react-icons/fa";
 import ProjectCard from "../components/ProjectCard";
-import CustomDropdown from "../components/CustomDropdown";
 import SEO from "../components/SEO";
 import { getProjects } from "../api/portfolioApi";
 
@@ -11,13 +11,12 @@ export default function ProjectsPage() {
 
     const [search, setSearch] = useState("");
     const [category, setCategory] = useState("All");
-    const [technology, setTechnology] = useState("All");
 
     useEffect(() => {
         async function loadAllProjects() {
             try {
                 const data = await getProjects();
-                setProjects(data);
+                setProjects(data || []);
             } catch (err) {
                 setError(err.message);
             } finally {
@@ -32,15 +31,6 @@ export default function ProjectsPage() {
         ...new Set(projects.map((project) => project.category).filter(Boolean))
     ];
 
-    const allTechs = new Set();
-    projects.forEach((p) => {
-        if (p.technology) allTechs.add(p.technology);
-        if (Array.isArray(p.techStack)) {
-            p.techStack.forEach((t) => allTechs.add(t));
-        }
-    });
-    const technologies = ["All", ...Array.from(allTechs)];
-
     const filteredProjects = projects.filter((project) => {
         const q = search.toLowerCase().trim();
         const matchesSearch =
@@ -49,100 +39,140 @@ export default function ProjectsPage() {
             (project.description && project.description.toLowerCase().includes(q)) ||
             (project.shortDescription && project.shortDescription.toLowerCase().includes(q)) ||
             (project.fullDescription && project.fullDescription.toLowerCase().includes(q)) ||
+            (project.category && project.category.toLowerCase().includes(q)) ||
             (project.projectType && project.projectType.toLowerCase().includes(q)) ||
             (Array.isArray(project.techStack) && project.techStack.some((t) => t.toLowerCase().includes(q)));
 
         const matchesCategory =
             category === "All" || project.category === category;
 
-        const matchesTechnology =
-            technology === "All" ||
-            project.technology === technology ||
-            (Array.isArray(project.techStack) && project.techStack.includes(technology));
-
-        return matchesSearch && matchesCategory && matchesTechnology;
+        return matchesSearch && matchesCategory;
     });
 
     if (loading) {
         return (
-            <section className="section" style={{ paddingTop: "130px" }}>
-                <div className="container">
-                    <h2 className="section-title">All Projects</h2>
-                    <div className="loading-container">
-                        <div className="spinner"></div>
-                        <h3>Loading Projects...</h3>
-                    </div>
+            <main className="editorial-projects-page" id="main-content">
+                <div className="container" style={{ paddingTop: "140px", minHeight: "75vh", textAlign: "center" }}>
+                    <div className="editorial-spinner"></div>
+                    <p className="loading-label">Loading Engineering Projects...</p>
                 </div>
-            </section>
+            </main>
         );
     }
 
     if (error) {
         return (
-            <section className="section" style={{ paddingTop: "130px" }}>
-                <div className="container">
-                    <h2 className="section-title">{error}</h2>
+            <main className="editorial-projects-page" id="main-content">
+                <div className="container" style={{ paddingTop: "140px", textAlign: "center" }}>
+                    <h2 className="editorial-section-title">{error}</h2>
                 </div>
-            </section>
+            </main>
         );
     }
 
     return (
-        <section className="section" style={{ paddingTop: "130px" }} data-aos="fade-up">
+        <main className="editorial-projects-page" id="main-content">
             <SEO
-                title="Projects"
-                description="Browse all 20 verified web development, UI/UX design, Flutter mobile apps, Python systems, and WordPress projects built by Sana Javed."
+                title="Projects — Full-Stack & Engineering Catalog"
+                description="Explore full-stack web applications, REST APIs, responsive React interfaces, mobile apps, and systems built by Sana Javed."
                 canonical="/projects"
             />
-            <div className="container">
-                <h2 className="section-title">All Projects</h2>
 
-                <div className="project-filters">
-                    <div className="serdiv">
-                        <input
-                            type="text"
-                            className="search-input"
-                            placeholder="Search projects by title, description, or tech..."
-                            value={search}
-                            onChange={(e) => setSearch(e.target.value)}
-                        />
+            <section className="projects-catalog-header-section">
+                <div className="container">
+                    <span className="section-eyebrow">TECHNICAL CATALOG</span>
+                    <h1 className="editorial-page-heading">
+                        Engineering <span className="highlight-text">Projects &amp; Case Studies</span>
+                    </h1>
+                    <p className="page-intro-subtitle">
+                        A curated archive of full-stack web applications, client solutions, system architectures, and mobile interfaces built with production engineering standards.
+                    </p>
+
+                    {/* Filter & Search Bar */}
+                    <div className="projects-filter-bar">
+                        {/* Search Input */}
+                        <div className="search-box-wrapper">
+                            <FaSearch className="search-icon" />
+                            <input
+                                type="text"
+                                className="editorial-search-input"
+                                placeholder="Search by project title, tech (e.g. React, Node, MongoDB, REST), or domain..."
+                                value={search}
+                                onChange={(e) => setSearch(e.target.value)}
+                                aria-label="Search projects"
+                            />
+                            {search && (
+                                <button
+                                    className="clear-search-btn"
+                                    onClick={() => setSearch("")}
+                                    type="button"
+                                    aria-label="Clear search"
+                                >
+                                    ✕
+                                </button>
+                            )}
+                        </div>
+
+                        {/* Category Filter Pills Bar */}
+                        <div className="category-pills-scroll-track" role="tablist" aria-label="Project categories">
+                            {categories.map((cat) => (
+                                <button
+                                    key={cat}
+                                    role="tab"
+                                    aria-selected={category === cat}
+                                    className={category === cat ? "category-tab-btn active-tab" : "category-tab-btn"}
+                                    onClick={() => setCategory(cat)}
+                                >
+                                    {cat}
+                                </button>
+                            ))}
+                        </div>
                     </div>
 
-                    <div className="catdiv">
-                        <CustomDropdown
-                            label="Category"
-                            options={categories}
-                            value={category}
-                            onChange={setCategory}
-                        />
-
-                        <CustomDropdown
-                            label="Technology"
-                            options={technologies}
-                            value={technology}
-                            onChange={setTechnology}
-                        />
+                    {/* Results Counter */}
+                    <div className="catalog-meta-counter">
+                        <span className="counter-text">
+                            Showing <strong>{filteredProjects.length}</strong> of <strong>{projects.length}</strong> engineering projects
+                        </span>
+                        {category !== "All" && (
+                            <button
+                                className="reset-filter-btn"
+                                onClick={() => { setCategory("All"); setSearch(""); }}
+                            >
+                                Reset filters
+                            </button>
+                        )}
                     </div>
                 </div>
+            </section>
 
-                {filteredProjects.length === 0 ? (
-                    <div className="empty-state">
-                        <h2>No Projects Found</h2>
-                        <p style={{ color: "var(--muted)", fontSize: "1rem", marginTop: "10px" }}>
-                            Try adjusting your search query or filter selection.
-                        </p>
-                    </div>
-                ) : (
-                    <div className="projects-grid">
-                        {filteredProjects.map((project) => (
-                            <ProjectCard
-                                key={project.id}
-                                project={project}
-                            />
-                        ))}
-                    </div>
-                )}
-            </div>
-        </section>
+            {/* Projects Grid */}
+            <section className="section projects-grid-section">
+                <div className="container">
+                    {filteredProjects.length === 0 ? (
+                        <div className="empty-catalog-state">
+                            <span className="empty-icon"><FaLayerGroup /></span>
+                            <h3>No Projects Match Your Query</h3>
+                            <p>Try searching for a different technology, keyword, or clear your category filter.</p>
+                            <button
+                                className="btn-primary-action"
+                                onClick={() => { setSearch(""); setCategory("All"); }}
+                            >
+                                Reset Search Filters
+                            </button>
+                        </div>
+                    ) : (
+                        <div className="projects-editorial-grid">
+                            {filteredProjects.map((project) => (
+                                <ProjectCard
+                                    key={project.id}
+                                    project={project}
+                                />
+                            ))}
+                        </div>
+                    )}
+                </div>
+            </section>
+        </main>
     );
 }

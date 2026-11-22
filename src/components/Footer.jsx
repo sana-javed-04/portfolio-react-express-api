@@ -1,93 +1,139 @@
-import {
-    FaGithub,
-    FaLinkedin
-} from "react-icons/fa";
-
 import { useEffect, useState } from "react";
-
-import { getFooter } from "../api/portfolioApi";
+import { Link } from "react-router-dom";
+import { FaGithub, FaLinkedin, FaArrowUp, FaEnvelope } from "react-icons/fa";
+import { getFooter, getContact } from "../api/portfolioApi";
 
 export default function Footer() {
-
-    const [footer, setFooter] = useState(null);
+    const [footerData, setFooterData] = useState(null);
+    const [contactData, setContactData] = useState(null);
 
     useEffect(() => {
-
-        async function loadFooter() {
-
-            const data = await getFooter();
-
-            setFooter(data);
-
+        async function loadFooterInfo() {
+            const [footer, contact] = await Promise.all([
+                getFooter(),
+                getContact()
+            ]);
+            setFooterData(footer);
+            setContactData(contact);
         }
-
-        loadFooter();
-
+        loadFooterInfo();
     }, []);
 
-    if (!footer) return null;
+    const scrollToTop = () => {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    };
+
+    const email = contactData?.email || "sanajaved0411@gmail.com";
+    const github = footerData?.github || "https://github.com/sana-javed-04";
+    const linkedin = footerData?.linkedin || "https://www.linkedin.com/in/sana-javed-dev/";
+    const fiverr = footerData?.fiverr || "https://www.fiverr.com/users/sanajaved_dev/";
 
     return (
+        <footer className="editorial-footer">
+            <div className="container footer-container">
+                {/* Massive Callout Top Banner */}
+                <div className="footer-headline-banner">
+                    <div className="headline-text-group">
+                        <span className="footer-eyebrow">READY TO COLLABORATE?</span>
+                        <h2 className="footer-main-headline">
+                            Let's build scalable web products that <span className="highlight-text">make an impact.</span>
+                        </h2>
+                    </div>
 
-        <footer className="footer">
-
-            <div className="container">
-
-                <h3>
-
-                    Sana Javed
-
-                </h3>
-
-                <p>
-
-                    {footer.tagline}
-
-                </p>
-
-                <div className="footer-socials">
-
-                    <a
-                        href={footer.github}
-                        target="_blank"
-                        rel="noreferrer"
-                    >
-
-                        <FaGithub />
-                    </a>
-
-                    <a
-                        href={footer.linkedin}
-                        target="_blank"
-                        rel="noreferrer"
-                    >
-
-                        <FaLinkedin />
-                    </a>
-
-                    <a
-                        href={footer.fiverr}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="social-circle fiverr"
-                    >
-
-                        FI
-
-                    </a>
-
+                    <div className="footer-headline-cta">
+                        <a href={`mailto:${email}`} className="btn-footer-email">
+                            <FaEnvelope className="email-icon" />
+                            <span>{email}</span>
+                        </a>
+                    </div>
                 </div>
 
-                <p className="copyright">
+                <div className="footer-divider"></div>
 
-                    {footer.copyright}
+                {/* Main 4-Column Directory */}
+                <div className="footer-columns-grid">
+                    {/* Col 1: Identity */}
+                    <div className="footer-col brand-col">
+                        <div className="footer-brand-title">
+                            <h3>Sana Javed</h3>
+                            <span className="brand-tagline">FULL-STACK WEB DEVELOPER</span>
+                        </div>
+                        <p className="footer-bio-summary">
+                            Architecting resilient, production-ready web applications with clean React frontends, robust Express/Node.js REST APIs, and scalable MongoDB databases.
+                        </p>
+                        <div className="footer-status-indicator">
+                            <span className="indicator-dot"></span>
+                            <span>Open for Full-Stack Opportunities</span>
+                        </div>
+                    </div>
 
-                </p>
+                    {/* Col 2: Navigation Links */}
+                    <div className="footer-col">
+                        <h4 className="footer-col-heading">NAVIGATION</h4>
+                        <ul className="footer-links-list">
+                            <li><Link to="/">Home Overview</Link></li>
+                            <li><Link to="/about">About &amp; Background</Link></li>
+                            <li><Link to="/projects">Full-Stack Projects</Link></li>
+                            <li><Link to="/experience">Internships &amp; Experience</Link></li>
+                            <li><Link to="/certificates">Verified Certifications</Link></li>
+                            <li><Link to="/contact">Contact &amp; Inquiries</Link></li>
+                        </ul>
+                    </div>
 
+                    {/* Col 3: Key Projects */}
+                    <div className="footer-col">
+                        <h4 className="footer-col-heading">FLAGSHIP PROJECTS</h4>
+                        <ul className="footer-links-list">
+                            <li><Link to="/projects/shareshelf">ShareShelf Platform</Link></li>
+                            <li><Link to="/projects/hissaclub">HissaClub Ledger</Link></li>
+                            <li><Link to="/projects/scentsation-perfume-ecommerce">Scentsation Store</Link></li>
+                            <li><Link to="/projects/smart-career-guidance-platform">Career Guidance Hub</Link></li>
+                            <li><Link to="/projects/autolux-car-dealership">AutoLux Dealership</Link></li>
+                        </ul>
+                    </div>
+
+                    {/* Col 4: Connect & Location */}
+                    <div className="footer-col">
+                        <h4 className="footer-col-heading">CONNECT &amp; SOCIAL</h4>
+                        <div className="footer-social-badges">
+                            <a href={github} target="_blank" rel="noreferrer" className="social-badge-link" aria-label="GitHub Profile">
+                                <FaGithub /> <span>GitHub</span>
+                            </a>
+                            <a href={linkedin} target="_blank" rel="noreferrer" className="social-badge-link" aria-label="LinkedIn Profile">
+                                <FaLinkedin /> <span>LinkedIn</span>
+                            </a>
+                            <a href={fiverr} target="_blank" rel="noreferrer" className="social-badge-link" aria-label="Fiverr Profile">
+                                <span className="fi-text">FI</span> <span>Fiverr</span>
+                            </a>
+                        </div>
+                        <div className="footer-location-info">
+                            <p><strong>Location:</strong> Punjab, Pakistan</p>
+                            <p><strong>Work Model:</strong> Remote / Hybrid</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="footer-divider subtle-divider"></div>
+
+                {/* Bottom Bar: Copyright & Back-to-Top */}
+                <div className="footer-bottom-bar">
+                    <p className="copyright-text">
+                        © {new Date().getFullYear()} Sana Javed. Built with React.js, Express &amp; Modern CSS.
+                    </p>
+
+                    <button
+                        onClick={scrollToTop}
+                        className="btn-back-to-top"
+                        aria-label="Scroll back to top of page"
+                    >
+                        <span>Back to Top</span>
+                        <FaArrowUp />
+                    </button>
+                </div>
             </div>
-
         </footer>
-
     );
-
 }

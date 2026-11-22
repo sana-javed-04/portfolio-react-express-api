@@ -1,31 +1,54 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { FaArrowRight, FaCalendarAlt, FaMapMarkerAlt, FaCheck } from "react-icons/fa";
+import { FiServer, FiDatabase, FiCode } from "react-icons/fi";
 import Hero from "../components/Hero";
 import Skills from "../components/Skills";
+import Services from "../components/Services";
 import ProjectCard from "../components/ProjectCard";
 import SEO from "../components/SEO";
-import { getAbout, getProjects } from "../api/portfolioApi";
+import { getAbout, getProjects, getInternships } from "../api/portfolioApi";
 
 export default function HomePage() {
     const [about, setAbout] = useState(null);
     const [featuredProjects, setFeaturedProjects] = useState([]);
+    const [internships, setInternships] = useState([]);
 
     useEffect(() => {
         async function loadHomeData() {
-            const [aboutData, projectsData] = await Promise.all([
+            const [aboutData, projectsData, internshipsData] = await Promise.all([
                 getAbout(),
-                getProjects()
+                getProjects(),
+                getInternships()
             ]);
             setAbout(aboutData);
-            const featured = (projectsData || []).filter((p) => p.featured);
-            setFeaturedProjects(featured.length > 0 ? featured.slice(0, 3) : (projectsData || []).slice(0, 3));
+            setInternships(internshipsData || []);
+
+            // Prioritize the 3 flagship projects (ShareShelf, HissaClub, Scentsation)
+            const all = projectsData || [];
+            const flagships = all.filter((p) =>
+                p.slug === "shareshelf" ||
+                p.slug === "hissaclub" ||
+                p.slug === "scentsation-perfume-ecommerce"
+            );
+            const others = all.filter((p) =>
+                p.featured &&
+                p.slug !== "shareshelf" &&
+                p.slug !== "hissaclub" &&
+                p.slug !== "scentsation-perfume-ecommerce"
+            );
+
+            // Display top 3 flagship projects plus next top featured
+            setFeaturedProjects([...flagships, ...others].slice(0, 4));
         }
         loadHomeData();
     }, []);
 
-    const heading = about?.heading || "Passionate Developer with Creative Vision";
-    const bioParagraph = about?.bioParagraphs?.[0] || "I am a BS Computer Science student from Pakistan, passionate about frontend development and digital design.";
-    const tags = about?.tags || ["Problem Solving", "Responsive Design", "UI/UX Focus", "Clean Code"];
+    const heading = about?.heading || "Engineering Complete Web Solutions from Database to Interface";
+    const bioParagraphs = about?.bioParagraphs || [
+        "I am a Computer Science professional and Full-Stack Developer specializing in building end-to-end web applications. My expertise bridges clean, component-driven frontend architecture with secure, performant backend services and databases.",
+        "From architecting relational and document databases to designing RESTful APIs and crafting pixel-perfect, responsive user interfaces, I focus on delivering reliable, scalable, and intuitive software."
+    ];
 
     const homeSchema = {
         "@context": "https://schema.org",
@@ -34,7 +57,7 @@ export default function HomePage() {
                 "@type": "Person",
                 "@id": "https://portfolio-react-express-api.vercel.app/#person",
                 name: "Sana Javed",
-                jobTitle: "Frontend Developer",
+                jobTitle: "Full-Stack Web Developer",
                 url: "https://portfolio-react-express-api.vercel.app/",
                 sameAs: [
                     "https://github.com/sana-javed-04",
@@ -42,21 +65,23 @@ export default function HomePage() {
                     "https://www.fiverr.com/users/sanajaved_dev/"
                 ],
                 knowsAbout: [
+                    "Full-Stack Web Development",
                     "React.js",
-                    "JavaScript",
-                    "HTML5",
-                    "CSS3",
-                    "WordPress",
-                    "Responsive Web Design",
-                    "Flutter",
-                    "SEO"
+                    "Node.js",
+                    "Express.js",
+                    "MongoDB",
+                    "RESTful APIs",
+                    "JavaScript (ES6+)",
+                    "HTML5 & CSS3",
+                    "Database Architecture",
+                    "Vercel Serverless"
                 ]
             },
             {
                 "@type": "WebSite",
                 "@id": "https://portfolio-react-express-api.vercel.app/#website",
                 url: "https://portfolio-react-express-api.vercel.app/",
-                name: "Sana Javed Portfolio",
+                name: "Sana Javed — Full-Stack Web Developer Portfolio",
                 author: {
                     "@id": "https://portfolio-react-express-api.vercel.app/#person"
                 }
@@ -65,68 +90,118 @@ export default function HomePage() {
     };
 
     return (
-        <>
+        <main className="editorial-home-page" id="main-content">
             <SEO
-                title="Home"
-                description="Frontend Developer passionate about building modern, responsive, high-performance web applications with clean code and intuitive user interfaces."
+                title="Sana Javed — Full-Stack Web Developer"
+                description="Full-Stack Web Developer specializing in React.js, Node.js, Express, and MongoDB. Engineering robust, scalable, and modern digital applications."
                 canonical="/"
                 schema={homeSchema}
             />
 
+            {/* 1. Full-Stack Developer Hero */}
             <Hero />
 
-            {/* About Preview Section */}
-            <section className="section" data-aos="fade-up">
+            {/* 2. Engineering Philosophy & Identity */}
+            <section className="section editorial-philosophy-section" data-aos="fade-up">
                 <div className="container">
-                    <h2 className="section-title">About Me</h2>
+                    <div className="section-eyebrow-center">FULL-STACK PHILOSOPHY</div>
+                    <h2 className="editorial-section-title">{heading}</h2>
 
-                    <div className="about-grid">
-                        <div className="about-left" data-aos="fade-right">
-                            <h3>{heading}</h3>
-                            <p>{bioParagraph}</p>
+                    <div className="philosophy-grid">
+                        <div className="philosophy-content" data-aos="fade-right">
+                            {bioParagraphs.map((para, idx) => (
+                                <p key={idx} className="philosophy-paragraph">{para}</p>
+                            ))}
 
-                            <div className="about-tags" style={{ marginBottom: "25px" }}>
-                                {tags.map((tag) => (
-                                    <span key={tag}>{tag}</span>
-                                ))}
+                            <div className="philosophy-highlights">
+                                <div className="highlight-item">
+                                    <span className="highlight-icon"><FiCode /></span>
+                                    <div>
+                                        <strong>Component-Driven Architecture</strong>
+                                        <p>Declarative React UIs optimized for modularity, reusability, and state predictability.</p>
+                                    </div>
+                                </div>
+
+                                <div className="highlight-item">
+                                    <span className="highlight-icon"><FiServer /></span>
+                                    <div>
+                                        <strong>Robust RESTful API Services</strong>
+                                        <p>Clean Express.js backends with JWT authentication, validation middleware, and rate limiting.</p>
+                                    </div>
+                                </div>
+
+                                <div className="highlight-item">
+                                    <span className="highlight-icon"><FiDatabase /></span>
+                                    <div>
+                                        <strong>Reliable Data Modeling</strong>
+                                        <p>Disciplined schema design in MongoDB, query optimization, and structured data integrity.</p>
+                                    </div>
+                                </div>
                             </div>
 
-                            <Link to="/about" className="btn primary-btn">
-                                View Full Bio & Details &rarr;
-                            </Link>
+                            <div className="philosophy-cta-row">
+                                <Link to="/about" className="btn-primary-action">
+                                    <span>Learn More About My Background</span>
+                                    <FaArrowRight />
+                                </Link>
+                            </div>
                         </div>
 
-                        <div className="about-card" data-aos="fade-left">
-                            <div className="info-row">
-                                <span>Name</span>
-                                <strong>Sana Javed</strong>
+                        <div className="philosophy-stats-card" data-aos="fade-left">
+                            <h3 className="card-heading">Engineering Profile</h3>
+
+                            <div className="stat-entry">
+                                <span className="entry-label">Specialization</span>
+                                <strong className="entry-value highlight-val">Full-Stack Web Development</strong>
                             </div>
-                            <div className="info-row">
-                                <span>Role</span>
-                                <strong>Frontend Developer</strong>
+
+                            <div className="stat-entry">
+                                <span className="entry-label">Core Stack</span>
+                                <strong className="entry-value">MERN (React, Node, Express, Mongo)</strong>
                             </div>
-                            <div className="info-row">
-                                <span>Degree</span>
-                                <strong>BS Computer Science</strong>
+
+                            <div className="stat-entry">
+                                <span className="entry-label">Education</span>
+                                <strong className="entry-value">BS Computer Science (In Progress)</strong>
                             </div>
-                            <div className="info-row">
-                                <span>Status</span>
-                                <strong>Open to Work & Remote Roles</strong>
+
+                            <div className="stat-entry">
+                                <span className="entry-label">Location &amp; Work</span>
+                                <strong className="entry-value">Punjab, Pakistan • Remote / Global</strong>
+                            </div>
+
+                            <div className="stat-entry">
+                                <span className="entry-label">Availability</span>
+                                <strong className="entry-value status-available">Open for Full-Stack Roles</strong>
+                            </div>
+
+                            <div className="card-footer-action">
+                                <Link to="/contact" className="btn-secondary-action full-width-btn">
+                                    Discuss an Engineering Project
+                                </Link>
                             </div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            {/* Skills Preview */}
-            <Skills />
-
-            {/* Featured Projects Preview */}
-            <section className="section" data-aos="fade-up">
+            {/* 3. Featured Flagship Projects Showcase */}
+            <section className="section editorial-projects-showcase" data-aos="fade-up">
                 <div className="container">
-                    <h2 className="section-title">Featured Projects</h2>
+                    <div className="section-header-row">
+                        <div>
+                            <span className="section-eyebrow">PORTFOLIO SPOTLIGHT</span>
+                            <h2 className="editorial-section-title">Featured Full-Stack Projects</h2>
+                            <p className="section-subtitle">
+                                Production-grade web applications showcasing end-to-end architecture, API contracts, and database integration.
+                            </p>
+                        </div>
+                        <Link to="/projects" className="desktop-view-all-link">
+                            View All 20+ Projects <FaArrowRight />
+                        </Link>
+                    </div>
 
-                    <div className="projects-grid">
+                    <div className="projects-editorial-grid">
                         {featuredProjects.map((project) => (
                             <ProjectCard
                                 key={project.id}
@@ -135,39 +210,98 @@ export default function HomePage() {
                         ))}
                     </div>
 
-                    <div style={{ textAlign: "center", marginTop: "45px" }}>
-                        <Link to="/projects" className="btn primary-btn">
-                            View All Projects &rarr;
+                    <div className="mobile-view-all-cta">
+                        <Link to="/projects" className="btn-primary-action">
+                            <span>Browse Complete Project Catalog</span>
+                            <FaArrowRight />
                         </Link>
                     </div>
                 </div>
             </section>
 
-            {/* Experience Preview Section */}
-            <section className="section" style={{ background: "var(--section)" }} data-aos="fade-up">
-                <div className="container" style={{ textAlign: "center", maxWidth: "800px" }}>
-                    <h2 className="section-title">Experience & Internships</h2>
-                    <p style={{ color: "var(--muted)", fontSize: "1.05rem", lineHeight: 1.8, marginBottom: "30px" }}>
-                        Completed remote web engineering internships at The Sky Gen and Codiora House (Private) Limited, delivering production-grade user interfaces, responsive design systems, and modern React web applications.
+            {/* 4. Technical Expertise & Engineering Pillars */}
+            <Skills />
+
+            {/* 5. Professional Experience & Internships */}
+            <section className="section editorial-experience-section" data-aos="fade-up">
+                <div className="container">
+                    <div className="section-eyebrow-center">TRACK RECORD</div>
+                    <h2 className="editorial-section-title text-center">Professional Experience &amp; Internships</h2>
+                    <p className="section-subtitle text-center max-w-700">
+                        Verified remote software engineering experience delivering production web interfaces and scalable features.
                     </p>
-                    <Link to="/experience" className="btn secondary-btn">
-                        View Experience & Internships &rarr;
-                    </Link>
+
+                    <div className="experience-timeline-container">
+                        {internships.map((exp) => (
+                            <div key={exp.id} className="timeline-card" data-aos="fade-up">
+                                <div className="timeline-header">
+                                    <div className="role-company">
+                                        <h3 className="role-title">{exp.role}</h3>
+                                        <div className="company-badge-wrap">
+                                            <span className="company-name">{exp.company}</span>
+                                            <span className="type-badge">{exp.type}</span>
+                                        </div>
+                                    </div>
+                                    <div className="duration-location">
+                                        <span className="duration"><FaCalendarAlt /> {exp.duration}</span>
+                                        <span className="location"><FaMapMarkerAlt /> {exp.location}</span>
+                                    </div>
+                                </div>
+
+                                <p className="experience-summary">{exp.description}</p>
+
+                                <ul className="responsibilities-list">
+                                    {exp.responsibilities.map((resp, i) => (
+                                        <li key={i}>
+                                            <span className="bullet-check"><FaCheck /></span>
+                                            <span>{resp}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+
+                                {exp.technologies && (
+                                    <div className="experience-tech-tags">
+                                        {exp.technologies.map((t) => (
+                                            <span key={t} className="tech-badge">{t}</span>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        ))}
+                    </div>
+
+                    <div className="experience-cta-center">
+                        <Link to="/experience" className="btn-secondary-action">
+                            View Full Internship Credentials &amp; Details &rarr;
+                        </Link>
+                    </div>
                 </div>
             </section>
 
-            {/* Contact Call-to-Action */}
-            <section className="section" data-aos="fade-up">
-                <div className="container" style={{ textAlign: "center", maxWidth: "700px" }}>
-                    <h2 className="section-title">Let's Work Together</h2>
-                    <p style={{ color: "var(--muted)", fontSize: "1.1rem", lineHeight: 1.8, marginBottom: "32px" }}>
-                        Have an exciting project idea, freelance inquiry, or remote opportunity? I'd love to connect.
-                    </p>
-                    <Link to="/contact" className="btn primary-btn">
-                        Get In Touch &rarr;
-                    </Link>
+            {/* 6. Development Capabilities & Services */}
+            <Services />
+
+            {/* 7. Contact Callout Banner */}
+            <section className="section editorial-contact-cta-section" data-aos="fade-up">
+                <div className="container">
+                    <div className="contact-cta-card">
+                        <span className="cta-eyebrow">START A CONVERSATION</span>
+                        <h2 className="cta-headline">Have an ambitious full-stack project in mind?</h2>
+                        <p className="cta-description">
+                            Whether you're looking for a dedicated Full-Stack Developer for your team or need a robust custom web platform engineered from scratch, I'm ready to contribute.
+                        </p>
+                        <div className="cta-button-group">
+                            <Link to="/contact" className="btn-primary-action large-btn">
+                                <span>Get In Touch Today</span>
+                                <FaArrowRight />
+                            </Link>
+                            <Link to="/projects" className="btn-secondary-action large-btn">
+                                <span>Inspect Technical Catalog</span>
+                            </Link>
+                        </div>
+                    </div>
                 </div>
             </section>
-        </>
+        </main>
     );
 }

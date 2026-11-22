@@ -1,137 +1,112 @@
 import { Link } from "react-router-dom";
+import { FaGithub, FaExternalLinkAlt, FaArrowRight } from "react-icons/fa";
 
-export default function ProjectCard({
-    project,
-    onOpen
-}) {
+export default function ProjectCard({ project }) {
     const detailUrl = `/projects/${project.slug || project.id}`;
     const hasLiveDemo = Boolean(project.liveUrl && project.liveUrl !== "#");
     const githubLink = project.githubUrl || (project.github && project.github !== "#" ? project.github : null);
-    const imageSrc = project.cardImage || project.thumbnail;
+    const imageSrc = project.thumbnail || project.cardImage || project.modalImage;
 
     return (
-        <div className="project-card" data-aos="zoom-in">
-            {imageSrc ? (
-                <img
-                    src={imageSrc}
-                    alt={project.title}
-                    width="500"
-                    height="350"
-                    loading="lazy"
-                />
-            ) : (
-                <div
-                    style={{
-                        width: "100%",
-                        height: "220px",
-                        background: "linear-gradient(135deg, rgba(37, 99, 235, 0.12) 0%, rgba(6, 182, 212, 0.08) 100%)",
-                        borderBottom: "1px solid var(--border)",
-                        display: "flex",
-                        flexDirection: "column",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        padding: "20px",
-                        textAlign: "center"
-                    }}
-                >
-                    <span style={{ fontSize: "2.2rem", marginBottom: "8px" }}>
-                        {project.category === "Mobile Apps"
-                            ? "📱"
-                            : project.category === "Backend & Database"
-                            ? "🗄️"
-                            : project.category === "Python & C++"
-                            ? "🐍"
-                            : project.category === "WordPress"
-                            ? "🌐"
-                            : "💻"}
-                    </span>
-                    <span style={{ color: "var(--gold)", fontWeight: 600, fontSize: "0.88rem", letterSpacing: "0.5px" }}>
-                        {project.category || "Project Showcase"}
+        <article className="editorial-project-card" data-aos="fade-up">
+            <Link to={detailUrl} className="project-media-wrapper" aria-label={`View details for ${project.title}`}>
+                {imageSrc ? (
+                    <img
+                        src={imageSrc}
+                        alt={project.title}
+                        width="600"
+                        height="380"
+                        loading="lazy"
+                        className="project-image"
+                    />
+                ) : (
+                    <div className="project-placeholder">
+                        <span className="placeholder-icon">
+                            {project.category === "Mobile Apps"
+                                ? "📱"
+                                : project.category === "Backend & Database" || project.category === "Full-Stack Web App"
+                                ? "⚡"
+                                : project.category === "Python & C++"
+                                ? "🐍"
+                                : project.category === "WordPress"
+                                ? "🌐"
+                                : "💻"}
+                        </span>
+                        <span className="placeholder-category">{project.category || "Full-Stack Project"}</span>
+                    </div>
+                )}
+                <div className="media-overlay">
+                    <span className="view-case-study-badge">
+                        Read Case Study <FaArrowRight />
                     </span>
                 </div>
-            )}
+            </Link>
 
-            <div className="project-content">
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px", gap: "8px", flexWrap: "wrap" }}>
-                    <span style={{ fontSize: "0.78rem", fontWeight: 700, color: "var(--accent-hover)", textTransform: "uppercase", letterSpacing: "0.5px" }}>
-                        {project.category}
-                    </span>
+            <div className="project-card-body">
+                <div className="project-card-meta">
+                    <span className="project-category-tag">{project.category || "Full-Stack Web"}</span>
                     {project.projectType && (
-                        <span
-                            style={{
-                                fontSize: "0.72rem",
-                                fontWeight: 600,
-                                padding: "2px 8px",
-                                borderRadius: "12px",
-                                background: "rgba(255, 255, 255, 0.06)",
-                                border: "1px solid var(--border)",
-                                color: "var(--muted)"
-                            }}
-                        >
-                            {project.projectType}
-                        </span>
+                        <span className="project-type-tag">{project.projectType}</span>
                     )}
                 </div>
 
-                <h3>
-                    {project.title}
+                <h3 className="project-title">
+                    <Link to={detailUrl}>{project.title}</Link>
                 </h3>
 
-                <p>
+                <p className="project-description">
                     {project.shortDescription || project.description}
                 </p>
 
                 {project.techStack && project.techStack.length > 0 && (
-                    <div className="tech-stack">
-                        {project.techStack.map((tech) => (
-                            <span key={tech}>
+                    <div className="project-tech-pills">
+                        {project.techStack.slice(0, 5).map((tech) => (
+                            <span key={tech} className="tech-pill">
                                 {tech}
                             </span>
                         ))}
+                        {project.techStack.length > 5 && (
+                            <span className="tech-pill tech-more">
+                                +{project.techStack.length - 5}
+                            </span>
+                        )}
                     </div>
                 )}
 
-                <div className="project-buttons">
-                    {onOpen ? (
-                        <button
-                            className="btn primary-btn"
-                            onClick={() => onOpen(project)}
-                            type="button"
-                        >
-                            View Details
-                        </button>
-                    ) : (
-                        <Link
-                            to={detailUrl}
-                            className="btn primary-btn"
-                        >
-                            View Details
-                        </Link>
-                    )}
+                <div className="project-card-actions">
+                    <Link to={detailUrl} className="btn-case-study">
+                        Case Study <FaArrowRight />
+                    </Link>
 
-                    {hasLiveDemo && (
-                        <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="btn secondary-btn"
-                        >
-                            Live Demo
-                        </a>
-                    )}
+                    <div className="project-external-links">
+                        {hasLiveDemo && (
+                            <a
+                                href={project.liveUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="icon-action-btn"
+                                aria-label={`Open live demo for ${project.title}`}
+                                title="Live Demo"
+                            >
+                                <FaExternalLinkAlt />
+                            </a>
+                        )}
 
-                    {githubLink && (
-                        <a
-                            href={githubLink}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="btn secondary-btn"
-                        >
-                            GitHub
-                        </a>
-                    )}
+                        {githubLink && (
+                            <a
+                                href={githubLink}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="icon-action-btn"
+                                aria-label={`View GitHub repository for ${project.title}`}
+                                title="GitHub Code"
+                            >
+                                <FaGithub />
+                            </a>
+                        )}
+                    </div>
                 </div>
             </div>
-        </div>
+        </article>
     );
 }

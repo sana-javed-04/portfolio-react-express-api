@@ -4,7 +4,7 @@ A modern, responsive, and production-ready portfolio website built using **React
 
 ## 🌐 Live Demo
 
-**Website:** https://sanajaved-phi.vercel.app/
+**Website:** https://sanajaved-dev.vercel.app/
 
 ## 📂 GitHub Repository
 
@@ -14,25 +14,25 @@ A modern, responsive, and production-ready portfolio website built using **React
 
 # ✨ Features
 
-* Dynamic portfolio powered by Express.js REST APIs
-* Responsive design for Mobile, Tablet, and Desktop
-* Featured Projects with Search functionality
-* Filter Projects by Category
-* Filter Projects by Technology
-* Mini Projects section
-* Dynamic Skills section
-* Blog section
-* Testimonials section
-* Contact Form with backend integration
-* Project Details Modal
-* Loading Skeletons
-* Error Handling
-* Empty State UI
-* Reusable React Components
-* Smooth scrolling and modern UI
-* SEO optimized
-* Lazy loading for images
-* Production deployment on Vercel
+- Dynamic portfolio powered by Express.js REST APIs
+- Responsive design for Mobile, Tablet, and Desktop
+- Featured Projects with Search functionality
+- Filter Projects by Category
+- Filter Projects by Technology
+- Mini Projects section
+- Dynamic Skills section
+- Blog section
+- Testimonials section
+- Contact Form with backend integration
+- Project Details Modal
+- Loading Skeletons
+- Error Handling
+- Empty State UI
+- Reusable React Components
+- Smooth scrolling and modern UI
+- SEO optimized
+- Lazy loading for images
+- Production deployment on Vercel
 
 ---
 
@@ -40,26 +40,26 @@ A modern, responsive, and production-ready portfolio website built using **React
 
 ### Frontend
 
-* React.js
-* Vite
-* JavaScript (ES6+)
-* HTML5
-* CSS3
-* React Icons
-* React Helmet Async
-* AOS (Animate On Scroll)
+- React.js
+- Vite
+- JavaScript (ES6+)
+- HTML5
+- CSS3
+- React Icons
+- React Helmet Async
+- AOS (Animate On Scroll)
 
 ### Backend
 
-* Node.js
-* Express.js
-* REST API
-* JSON Database (db.json)
+- Node.js
+- Express.js
+- REST API
+- JSON Database (db.json)
 
 ### Deployment
 
-* Vercel
-* GitHub
+- Vercel
+- GitHub
 
 ---
 
@@ -117,19 +117,19 @@ npm run dev
 
 # 🚀 Week 5 Improvements
 
-* Deployed the portfolio on Vercel
-* Optimized project for production
-* Improved page loading performance
-* Implemented lazy loading for images
-* Added SEO meta tags
-* Added Open Graph tags
-* Added Twitter Card metadata
-* Added favicon
-* Used semantic HTML structure
-* Improved accessibility with proper alt text and labels
-* Organized reusable React components
-* Cleaned project structure
-* Optimized frontend and backend integration
+- Deployed the portfolio on Vercel
+- Optimized project for production
+- Improved page loading performance
+- Implemented lazy loading for images
+- Added SEO meta tags
+- Added Open Graph tags
+- Added Twitter Card metadata
+- Added favicon
+- Used semantic HTML structure
+- Improved accessibility with proper alt text and labels
+- Organized reusable React components
+- Cleaned project structure
+- Optimized frontend and backend integration
 
 ---
 

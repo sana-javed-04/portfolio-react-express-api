@@ -38,8 +38,8 @@ export default function AboutPage() {
     return (
         <section className="section" style={{ paddingTop: "130px" }} data-aos="fade-up">
             <SEO
-                title="About Me"
-                description="Learn more about Sana Javed, a BS Computer Science student and Frontend Developer specializing in React.js, WordPress, and responsive web design."
+                title="About Sana Javed — Full-Stack Web Developer"
+                description="Learn more about Sana Javed, a Full-Stack Web Developer specializing in React.js, Node.js, Express, and MongoDB. Engineering complete web applications from database to interface."
                 canonical="/about"
             />
             <div className="container">
@@ -59,19 +59,19 @@ export default function AboutPage() {
                             ))}
                         </div>
 
-                        <div className="hero-buttons" style={{ margin: 0 }}>
+                        <div className="hero-cta-group" style={{ margin: 0 }}>
                             <a
                                 href={cvUrl}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="btn primary-btn"
+                                className="btn-primary-action"
                             >
                                 <FiDownload />
-                                Download Full CV
+                                <span>Download Full CV</span>
                             </a>
 
-                            <Link to="/contact" className="btn secondary-btn">
-                                Contact Me
+                            <Link to="/contact" className="btn-secondary-action">
+                                <span>Contact Me</span>
                             </Link>
                         </div>
                     </div>
@@ -80,6 +80,11 @@ export default function AboutPage() {
                         <div className="info-row">
                             <span>Name</span>
                             <strong>{details.name}</strong>
+                        </div>
+
+                        <div className="info-row">
+                            <span>Role</span>
+                            <strong style={{ color: "var(--accent)" }}>Full-Stack Web Developer</strong>
                         </div>
 
                         <div className="info-row">
@@ -95,6 +100,11 @@ export default function AboutPage() {
                         <div className="info-row">
                             <span>Degree</span>
                             <strong>{details.degree}</strong>
+                        </div>
+
+                        <div className="info-row">
+                            <span>Core Focus</span>
+                            <strong>MERN &amp; Cloud Web Apps</strong>
                         </div>
                     </div>
                 </div>
