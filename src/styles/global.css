@@ -535,6 +535,9 @@ body.light-mode .header.scrolled {
 }
 
 .nav-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     font-size: 0.85rem;
     font-weight: 700;
     padding: 8px 16px;
@@ -543,11 +546,244 @@ body.light-mode .header.scrolled {
     border: 1px solid var(--accent-border);
     color: var(--accent);
     transition: all var(--transition-fast);
+    white-space: nowrap;
 }
 
 .nav-cta-btn:hover {
     background: var(--accent);
-    color: #080a0f;
+    color: var(--accent-contrast);
+}
+
+.nav-whatsapp-btn .wa-icon {
+    font-size: 1rem;
+}
+
+.btn-whatsapp {
+    background: #10b981;
+    color: #052e16;
+    box-shadow: 0 4px 14px -2px rgba(16, 185, 129, 0.35);
+}
+
+.btn-whatsapp:hover {
+    background: #059669;
+    color: #ffffff;
+}
+
+/* About Dropdown Submenu */
+.nav-dropdown-item {
+    position: relative;
+}
+
+.nav-dropdown-trigger-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.nav-dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+    padding: 4px;
+    border-radius: var(--radius-xs);
+    transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.nav-dropdown-toggle:hover {
+    color: var(--accent);
+}
+
+.nav-dropdown-toggle .chevron-rotated {
+    transform: rotate(180deg);
+}
+
+.nav-submenu {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    min-width: 190px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 8px;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition: all var(--transition-fast);
+    z-index: 1200;
+}
+
+.nav-dropdown-item.dropdown-open .nav-submenu,
+.nav-dropdown-item:focus-within .nav-submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.nav-submenu-link {
+    display: block;
+    padding: 8px 12px;
+    border-radius: var(--radius-xs);
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: all var(--transition-fast);
+}
+
+.nav-submenu-link:hover,
+.nav-submenu-link.active-sublink {
+    background: var(--accent-subtle);
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* ======================================================
+   HOME PAGE FOCUSED INTRO & SKILLS PREVIEW
+====================================================== */
+.home-intro-section {
+    padding-top: var(--space-xl);
+    padding-bottom: var(--space-xl);
+}
+
+.home-intro-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 36px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+
+.home-intro-copy {
+    max-width: 720px;
+}
+
+.home-intro-copy .editorial-section-title {
+    font-size: 1.85rem;
+    margin-bottom: 12px;
+}
+
+.home-intro-text {
+    font-size: 1.02rem;
+    color: var(--text-secondary);
+    line-height: 1.75;
+}
+
+.home-skills-preview-section {
+    border-top: 1px solid var(--border-subtle);
+    background: var(--bg-elevated);
+}
+
+.home-skills-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.home-skill-preview-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 20px;
+    transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.home-skill-preview-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+}
+
+.home-skill-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.home-skill-desc {
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* ======================================================
+   UNIFIED ABOUT PAGE & SECTION ANCHORS
+====================================================== */
+.about-unified-page {
+    padding-top: 84px;
+}
+
+#about-me,
+#experience,
+#skills,
+#certificates {
+    scroll-margin-top: 96px;
+}
+
+.about-anchor-bar {
+    background: var(--bg-elevated);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+}
+
+.about-anchor-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.about-anchor-label {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+}
+
+.about-anchor-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.about-anchor-pill {
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: var(--radius-full);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    transition: all var(--transition-fast);
+}
+
+.about-anchor-pill:hover,
+.about-anchor-pill.active-anchor {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-subtle);
+}
+
+.about-subsection-heading {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.about-experience-section {
+    border-top: 1px solid var(--border-subtle);
+    background: var(--bg-elevated);
 }
 
 .mobile-toggle-btn, .menu-btn {
@@ -3310,6 +3546,10 @@ body.light-mode .js-icon { color: #ca8a04; }
         grid-template-columns: repeat(2, 1fr);
     }
 
+    .home-skills-preview-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
     .case-study-body-grid {
         grid-template-columns: 1fr;
     }
@@ -3360,7 +3600,47 @@ body.light-mode .js-icon { color: #ca8a04; }
     }
 
     .nav-cta-btn {
+        padding: 8px 11px;
+    }
+
+    .nav-whatsapp-btn span {
         display: none;
+    }
+
+    .nav-dropdown-item {
+        width: 100%;
+    }
+
+    .nav-dropdown-trigger-row {
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .nav-submenu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        background: transparent;
+        border: none;
+        border-left: 2px solid var(--border-strong);
+        border-radius: 0;
+        padding: 6px 0 6px 14px;
+        margin-top: 8px;
+        display: none;
+    }
+
+    .nav-dropdown-item.dropdown-open .nav-submenu {
+        display: block;
+    }
+
+    .home-intro-card {
+        padding: 26px 22px;
+    }
+
+    .home-skills-preview-grid {
+        grid-template-columns: 1fr;
     }
 
     .hero-heading {

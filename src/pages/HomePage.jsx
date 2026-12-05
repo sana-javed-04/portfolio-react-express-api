@@ -1,31 +1,33 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { FaArrowRight, FaCalendarAlt, FaMapMarkerAlt, FaCheck } from "react-icons/fa";
-import { FiServer, FiDatabase, FiCode } from "react-icons/fi";
+import { FaArrowRight, FaWhatsapp } from "react-icons/fa";
 import Hero from "../components/Hero";
-import Skills from "../components/Skills";
-import Services from "../components/Services";
 import ProjectCard from "../components/ProjectCard";
 import SEO from "../components/SEO";
-import { getAbout, getProjects, getInternships } from "../api/portfolioApi";
+import { getAbout, getProjects, getSkills, getContact } from "../api/portfolioApi";
 
 export default function HomePage() {
     const [about, setAbout] = useState(null);
     const [featuredProjects, setFeaturedProjects] = useState([]);
-    const [internships, setInternships] = useState([]);
+    const [skillsPreview, setSkillsPreview] = useState([]);
     const [totalProjectsCount, setTotalProjectsCount] = useState(0);
+    const [whatsappUrl, setWhatsappUrl] = useState("https://wa.me/923257790143");
 
     useEffect(() => {
         async function loadHomeData() {
-            const [aboutData, projectsData, internshipsData] = await Promise.all([
+            const [aboutData, projectsData, skillsData, contactData] = await Promise.all([
                 getAbout(),
                 getProjects(),
-                getInternships()
+                getSkills(),
+                getContact()
             ]);
-            setAbout(aboutData);
-            setInternships(internshipsData || []);
 
-            // Showcase projects marked `featured: true` dynamically (no hardcoded slugs)
+            setAbout(aboutData);
+            setSkillsPreview((skillsData || []).slice(0, 4));
+            if (contactData?.whatsappUrl) {
+                setWhatsappUrl(contactData.whatsappUrl);
+            }
+
             const all = projectsData || [];
             setTotalProjectsCount(all.length);
             const featured = all.filter((p) => p.featured);
@@ -34,11 +36,11 @@ export default function HomePage() {
         loadHomeData();
     }, []);
 
-    const heading = about?.heading || "Engineering Complete Web Solutions from Database to Interface";
-    const bioParagraphs = about?.bioParagraphs || [
-        "I am a Computer Science professional and Full-Stack Developer specializing in building end-to-end web applications. My expertise bridges clean, component-driven frontend architecture with secure, performant backend services and databases.",
-        "From architecting relational and document databases to designing RESTful APIs and crafting pixel-perfect, responsive user interfaces, I focus on delivering reliable, scalable, and intuitive software."
-    ];
+    const heading =
+        about?.heading || "Engineering Complete Web Solutions from Database to Interface";
+    const summaryIntro =
+        about?.bioParagraphs?.[0] ||
+        "I am a Computer Science professional and Full-Stack Web Developer building responsive React & TypeScript interfaces, Express/Node APIs, and PostgreSQL/Supabase backends.";
 
     const homeSchema = {
         "@context": "https://schema.org",
@@ -57,14 +59,14 @@ export default function HomePage() {
                 knowsAbout: [
                     "Full-Stack Web Development",
                     "React.js",
+                    "TypeScript",
                     "Node.js",
                     "Express.js",
-                    "MongoDB",
+                    "PostgreSQL",
+                    "Supabase",
                     "RESTful APIs",
                     "JavaScript (ES6+)",
-                    "HTML5 & CSS3",
-                    "Database Architecture",
-                    "Vercel Serverless"
+                    "HTML5 & CSS3"
                 ]
             },
             {
@@ -83,120 +85,52 @@ export default function HomePage() {
         <main className="editorial-home-page" id="main-content">
             <SEO
                 title="Sana Javed — Full-Stack Web Developer"
-                description="Full-Stack Web Developer specializing in React.js, Node.js, Express, and MongoDB. Engineering robust, scalable, and modern digital applications."
+                description="Full-Stack Web Developer specializing in React.js, TypeScript, Node.js, Express, and PostgreSQL/Supabase. Explore verified web applications and case studies."
                 canonical="/"
                 schema={homeSchema}
             />
 
-            {/* 1. Full-Stack Developer Hero */}
+            {/* 1. Hero Introduction */}
             <Hero />
 
-            {/* 2. Engineering Philosophy & Identity */}
-            <section className="section editorial-philosophy-section" data-aos="fade-up">
+            {/* 2. Concise Professional Introduction */}
+            <section className="section home-intro-section" data-aos="fade-up">
                 <div className="container">
-                    <div className="section-eyebrow-center">FULL-STACK PHILOSOPHY</div>
-                    <h2 className="editorial-section-title">{heading}</h2>
-
-                    <div className="philosophy-grid">
-                        <div className="philosophy-content" data-aos="fade-right">
-                            {bioParagraphs.map((para, idx) => (
-                                <p key={idx} className="philosophy-paragraph">{para}</p>
-                            ))}
-
-                            <div className="philosophy-highlights">
-                                <div className="highlight-item">
-                                    <span className="highlight-icon"><FiCode /></span>
-                                    <div>
-                                        <strong>Component-Driven Architecture</strong>
-                                        <p>Declarative React UIs optimized for modularity, reusability, and state predictability.</p>
-                                    </div>
-                                </div>
-
-                                <div className="highlight-item">
-                                    <span className="highlight-icon"><FiServer /></span>
-                                    <div>
-                                        <strong>Robust RESTful API Services</strong>
-                                        <p>Clean Express.js backends with JWT authentication, validation middleware, and rate limiting.</p>
-                                    </div>
-                                </div>
-
-                                <div className="highlight-item">
-                                    <span className="highlight-icon"><FiDatabase /></span>
-                                    <div>
-                                        <strong>Reliable Data Modeling</strong>
-                                        <p>Disciplined schema design in MongoDB, query optimization, and structured data integrity.</p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="philosophy-cta-row">
-                                <Link to="/about" className="btn-primary-action">
-                                    <span>Learn More About My Background</span>
-                                    <FaArrowRight />
-                                </Link>
-                            </div>
+                    <div className="home-intro-card">
+                        <div className="home-intro-copy">
+                            <span className="section-eyebrow">ENGINEERING FOCUS</span>
+                            <h2 className="editorial-section-title">{heading}</h2>
+                            <p className="home-intro-text">{summaryIntro}</p>
                         </div>
-
-                        <div className="philosophy-stats-card" data-aos="fade-left">
-                            <h3 className="card-heading">Engineering Profile</h3>
-
-                            <div className="stat-entry">
-                                <span className="entry-label">Specialization</span>
-                                <strong className="entry-value highlight-val">Full-Stack Web Development</strong>
-                            </div>
-
-                            <div className="stat-entry">
-                                <span className="entry-label">Core Stack</span>
-                                <strong className="entry-value">MERN (React, Node, Express, Mongo)</strong>
-                            </div>
-
-                            <div className="stat-entry">
-                                <span className="entry-label">Education</span>
-                                <strong className="entry-value">BS Computer Science (In Progress)</strong>
-                            </div>
-
-                            <div className="stat-entry">
-                                <span className="entry-label">Location &amp; Work</span>
-                                <strong className="entry-value">Punjab, Pakistan • Remote / Global</strong>
-                            </div>
-
-                            <div className="stat-entry">
-                                <span className="entry-label">Availability</span>
-                                <strong className="entry-value status-available">Open for Full-Stack Roles</strong>
-                            </div>
-
-                            <div className="card-footer-action">
-                                <Link to="/contact" className="btn-secondary-action full-width-btn">
-                                    Discuss an Engineering Project
-                                </Link>
-                            </div>
+                        <div className="home-intro-actions">
+                            <Link to="/about" className="btn-secondary-action">
+                                <span>About, Experience &amp; Credentials</span>
+                                <FaArrowRight />
+                            </Link>
                         </div>
                     </div>
                 </div>
             </section>
 
-            {/* 3. Featured Flagship Projects Showcase */}
+            {/* 3. Selected / Featured Projects */}
             <section className="section editorial-projects-showcase" data-aos="fade-up">
                 <div className="container">
                     <div className="section-header-row">
                         <div>
-                            <span className="section-eyebrow">PORTFOLIO SPOTLIGHT</span>
-                            <h2 className="editorial-section-title">Featured Full-Stack Projects</h2>
+                            <span className="section-eyebrow">SELECTED WORK</span>
+                            <h2 className="editorial-section-title">Featured Projects</h2>
                             <p className="section-subtitle">
-                                Production-grade web applications showcasing end-to-end architecture, API contracts, and database integration.
+                                Highlighted full-stack platforms and frontend applications verified against live repositories.
                             </p>
                         </div>
                         <Link to="/projects" className="desktop-view-all-link">
-                            View All {totalProjectsCount ? `${totalProjectsCount}+` : "20+"} Projects <FaArrowRight />
+                            View All {totalProjectsCount ? `${totalProjectsCount}+` : ""} Projects <FaArrowRight />
                         </Link>
                     </div>
 
                     <div className="projects-editorial-grid">
                         {featuredProjects.map((project) => (
-                            <ProjectCard
-                                key={project.id}
-                                project={project}
-                            />
+                            <ProjectCard key={project.id} project={project} />
                         ))}
                     </div>
 
@@ -209,84 +143,61 @@ export default function HomePage() {
                 </div>
             </section>
 
-            {/* 4. Technical Expertise & Engineering Pillars */}
-            <Skills />
-
-            {/* 5. Professional Experience & Internships */}
-            <section className="section editorial-experience-section" data-aos="fade-up">
-                <div className="container">
-                    <div className="section-eyebrow-center">TRACK RECORD</div>
-                    <h2 className="editorial-section-title text-center">Professional Experience &amp; Internships</h2>
-                    <p className="section-subtitle text-center max-w-700">
-                        Verified remote software engineering experience delivering production web interfaces and scalable features.
-                    </p>
-
-                    <div className="experience-timeline-container">
-                        {internships.map((exp) => (
-                            <div key={exp.id} className="timeline-card" data-aos="fade-up">
-                                <div className="timeline-header">
-                                    <div className="role-company">
-                                        <h3 className="role-title">{exp.role}</h3>
-                                        <div className="company-badge-wrap">
-                                            <span className="company-name">{exp.company}</span>
-                                            <span className="type-badge">{exp.type}</span>
-                                        </div>
-                                    </div>
-                                    <div className="duration-location">
-                                        <span className="duration"><FaCalendarAlt /> {exp.duration}</span>
-                                        <span className="location"><FaMapMarkerAlt /> {exp.location}</span>
-                                    </div>
-                                </div>
-
-                                <p className="experience-summary">{exp.description}</p>
-
-                                <ul className="responsibilities-list">
-                                    {exp.responsibilities.map((resp, i) => (
-                                        <li key={i}>
-                                            <span className="bullet-check"><FaCheck /></span>
-                                            <span>{resp}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-
-                                {exp.technologies && (
-                                    <div className="experience-tech-tags">
-                                        {exp.technologies.map((t) => (
-                                            <span key={t} className="tech-badge">{t}</span>
-                                        ))}
-                                    </div>
-                                )}
+            {/* 4. Concise Skills Preview */}
+            {skillsPreview.length > 0 && (
+                <section className="section home-skills-preview-section" data-aos="fade-up">
+                    <div className="container">
+                        <div className="section-header-row">
+                            <div>
+                                <span className="section-eyebrow">CORE CAPABILITIES</span>
+                                <h2 className="editorial-section-title">Technical Toolkit</h2>
                             </div>
-                        ))}
+                            <Link to="/about#skills" className="desktop-view-all-link">
+                                Full Skills &amp; Certifications <FaArrowRight />
+                            </Link>
+                        </div>
+
+                        <div className="home-skills-preview-grid">
+                            {skillsPreview.map((skill) => (
+                                <div key={skill.id} className="home-skill-preview-card">
+                                    <h3 className="home-skill-title">{skill.title}</h3>
+                                    <p className="home-skill-desc">{skill.desc}</p>
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="mobile-view-all-cta">
+                            <Link to="/about#skills" className="btn-secondary-action">
+                                <span>View All Skills &amp; Certificates</span>
+                                <FaArrowRight />
+                            </Link>
+                        </div>
                     </div>
+                </section>
+            )}
 
-                    <div className="experience-cta-center">
-                        <Link to="/experience" className="btn-secondary-action">
-                            View Full Internship Credentials &amp; Details &rarr;
-                        </Link>
-                    </div>
-                </div>
-            </section>
-
-            {/* 6. Development Capabilities & Services */}
-            <Services />
-
-            {/* 7. Contact Callout Banner */}
+            {/* 5. Clear WhatsApp Callout */}
             <section className="section editorial-contact-cta-section" data-aos="fade-up">
                 <div className="container">
                     <div className="contact-cta-card">
                         <span className="cta-eyebrow">START A CONVERSATION</span>
-                        <h2 className="cta-headline">Have an ambitious full-stack project in mind?</h2>
+                        <h2 className="cta-headline">Have a web project or engineering role in mind?</h2>
                         <p className="cta-description">
-                            Whether you're looking for a dedicated Full-Stack Developer for your team or need a robust custom web platform engineered from scratch, I'm ready to contribute.
+                            Connect directly on WhatsApp for quick discussions, or send a structured inquiry through the email contact form.
                         </p>
                         <div className="cta-button-group">
-                            <Link to="/contact" className="btn-primary-action large-btn">
-                                <span>Get In Touch Today</span>
+                            <a
+                                href={whatsappUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="btn-primary-action large-btn btn-whatsapp"
+                            >
+                                <FaWhatsapp />
+                                <span>Chat on WhatsApp</span>
+                            </a>
+                            <Link to="/contact" className="btn-secondary-action large-btn">
+                                <span>Send Email Inquiry</span>
                                 <FaArrowRight />
-                            </Link>
-                            <Link to="/projects" className="btn-secondary-action large-btn">
-                                <span>Inspect Technical Catalog</span>
                             </Link>
                         </div>
                     </div>
