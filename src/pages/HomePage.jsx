@@ -4,26 +4,23 @@ import { FaArrowRight, FaWhatsapp } from "react-icons/fa";
 import Hero from "../components/Hero";
 import ProjectCard from "../components/ProjectCard";
 import SEO from "../components/SEO";
-import { getAbout, getProjects, getSkills, getContact } from "../api/portfolioApi";
+import { getAbout, getProjects, getContact } from "../api/portfolioApi";
 
 export default function HomePage() {
     const [about, setAbout] = useState(null);
     const [featuredProjects, setFeaturedProjects] = useState([]);
-    const [skillsPreview, setSkillsPreview] = useState([]);
     const [totalProjectsCount, setTotalProjectsCount] = useState(0);
     const [whatsappUrl, setWhatsappUrl] = useState("https://wa.me/923257790143");
 
     useEffect(() => {
         async function loadHomeData() {
-            const [aboutData, projectsData, skillsData, contactData] = await Promise.all([
+            const [aboutData, projectsData, contactData] = await Promise.all([
                 getAbout(),
                 getProjects(),
-                getSkills(),
                 getContact()
             ]);
 
             setAbout(aboutData);
-            setSkillsPreview((skillsData || []).slice(0, 4));
             if (contactData?.whatsappUrl) {
                 setWhatsappUrl(contactData.whatsappUrl);
             }
@@ -90,21 +87,21 @@ export default function HomePage() {
                 schema={homeSchema}
             />
 
-            {/* 1. Hero Introduction */}
+            {/* 1. Hero Section */}
             <Hero />
 
-            {/* 2. Concise Professional Introduction */}
+            {/* 2. Short Engineering Introduction / About Preview */}
             <section className="section home-intro-section" data-aos="fade-up">
                 <div className="container">
                     <div className="home-intro-card">
                         <div className="home-intro-copy">
-                            <span className="section-eyebrow">ENGINEERING FOCUS</span>
+                            <span className="section-eyebrow">ABOUT &amp; ENGINEERING FOCUS</span>
                             <h2 className="editorial-section-title">{heading}</h2>
                             <p className="home-intro-text">{summaryIntro}</p>
                         </div>
                         <div className="home-intro-actions">
                             <Link to="/about" className="btn-secondary-action">
-                                <span>About, Experience &amp; Credentials</span>
+                                <span>About, Experience &amp; Skills</span>
                                 <FaArrowRight />
                             </Link>
                         </div>
@@ -112,7 +109,7 @@ export default function HomePage() {
                 </div>
             </section>
 
-            {/* 3. Selected / Featured Projects */}
+            {/* 3. Selected Featured Projects (Verified Only) */}
             <section className="section editorial-projects-showcase" data-aos="fade-up">
                 <div className="container">
                     <div className="section-header-row">
@@ -124,7 +121,7 @@ export default function HomePage() {
                             </p>
                         </div>
                         <Link to="/projects" className="desktop-view-all-link">
-                            View All {totalProjectsCount ? `${totalProjectsCount}+` : ""} Projects <FaArrowRight />
+                            View All {totalProjectsCount ? `${totalProjectsCount}` : ""} Projects <FaArrowRight />
                         </Link>
                     </div>
 
@@ -136,54 +133,21 @@ export default function HomePage() {
 
                     <div className="mobile-view-all-cta">
                         <Link to="/projects" className="btn-primary-action">
-                            <span>Browse Complete Project Catalog</span>
+                            <span>Browse All {totalProjectsCount} Projects</span>
                             <FaArrowRight />
                         </Link>
                     </div>
                 </div>
             </section>
 
-            {/* 4. Concise Skills Preview */}
-            {skillsPreview.length > 0 && (
-                <section className="section home-skills-preview-section" data-aos="fade-up">
-                    <div className="container">
-                        <div className="section-header-row">
-                            <div>
-                                <span className="section-eyebrow">CORE CAPABILITIES</span>
-                                <h2 className="editorial-section-title">Technical Toolkit</h2>
-                            </div>
-                            <Link to="/about#skills" className="desktop-view-all-link">
-                                Full Skills &amp; Certifications <FaArrowRight />
-                            </Link>
-                        </div>
-
-                        <div className="home-skills-preview-grid">
-                            {skillsPreview.map((skill) => (
-                                <div key={skill.id} className="home-skill-preview-card">
-                                    <h3 className="home-skill-title">{skill.title}</h3>
-                                    <p className="home-skill-desc">{skill.desc}</p>
-                                </div>
-                            ))}
-                        </div>
-
-                        <div className="mobile-view-all-cta">
-                            <Link to="/about#skills" className="btn-secondary-action">
-                                <span>View All Skills &amp; Certificates</span>
-                                <FaArrowRight />
-                            </Link>
-                        </div>
-                    </div>
-                </section>
-            )}
-
-            {/* 5. Clear WhatsApp Callout */}
+            {/* 4. Short Collaboration CTA */}
             <section className="section editorial-contact-cta-section" data-aos="fade-up">
                 <div className="container">
                     <div className="contact-cta-card">
-                        <span className="cta-eyebrow">START A CONVERSATION</span>
+                        <span className="cta-eyebrow">COLLABORATE</span>
                         <h2 className="cta-headline">Have a web project or engineering role in mind?</h2>
                         <p className="cta-description">
-                            Connect directly on WhatsApp for quick discussions, or send a structured inquiry through the email contact form.
+                            Message me directly on WhatsApp for quick project discussions, or use the email contact form for detailed inquiries.
                         </p>
                         <div className="cta-button-group">
                             <a

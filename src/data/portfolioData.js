@@ -687,46 +687,6 @@ export const portfolioData = {
             "featured": false
         },
         {
-            "id": 8,
-            "slug": "smart-career-guidance-platform",
-            "title": "Smart Student & Career Guidance Platform",
-            "category": "Academic",
-            "projectType": "Academic Project",
-            "technology": "Web Architecture",
-            "shortDescription": "Academic student career guidance platform prototype featuring course discovery, career tracks, and structured resource modules.",
-            "fullDescription": "An academic education and career advisory portal designed for university coursework to assist students across Pakistan in exploring university degrees, internships, and career pathways. Built as a conceptual platform prototype with structured dashboard layouts and resource navigation.",
-            "features": [
-                "Structured career and university program discovery screens",
-                "Student dashboard UI with milestone and goal views",
-                "Administrative resource and curriculum organization layout"
-            ],
-            "techStack": [
-                "HTML5",
-                "CSS3",
-                "JavaScript"
-            ],
-            "frontendArchitecture": "Responsive academic web interface built with HTML5, CSS3, and JavaScript.",
-            "links": {
-                "github": null,
-                "live": null,
-                "video": null,
-                "docs": null
-            },
-            "media": {
-                "cover": "/images/projects/career-hero.png",
-                "gallery": [
-                    {
-                        "type": "image",
-                        "src": "/images/projects/career-hero.png",
-                        "caption": "Platform Concept Artwork"
-                    }
-                ],
-                "videos": []
-            },
-            "status": "Academic Prototype",
-            "featured": false
-        },
-        {
             "id": 9,
             "slug": "flutter-bmi-calculator",
             "title": "Flutter BMI Calculator App",
@@ -840,76 +800,6 @@ export const portfolioData = {
                 "videos": []
             },
             "status": "Completed",
-            "featured": false
-        },
-        {
-            "id": 12,
-            "slug": "smart-academy-management-system",
-            "title": "Smart Academy Management System (Python)",
-            "category": "Academic",
-            "projectType": "Academic Project",
-            "technology": "Python 3",
-            "shortDescription": "Terminal-based education portal in Python 3 modeling academic level routing, subject curricula, fee computation, and enrollment.",
-            "fullDescription": "A structured academic management console application written in Python 3 for BSCS university coursework (CS-308 Programming Fundamentals). Models an academy workflow including secondary classes (9th & 10th), intermediate classes (11th & 12th), programming tracks, fee computation, and course enrollment.",
-            "features": [
-                "Multi-tier class and subject curriculum navigation",
-                "Computer science elective tracking",
-                "Fee calculation and academic syllabus display",
-                "Formatted terminal UI with ANSI styling"
-            ],
-            "techStack": [
-                "Python 3",
-                "CLI"
-            ],
-            "frontendArchitecture": "Python 3 ANSI terminal menu interface.",
-            "links": {
-                "github": null,
-                "live": null,
-                "video": null,
-                "docs": null
-            },
-            "media": {
-                "cover": null,
-                "gallery": [],
-                "videos": []
-            },
-            "status": "Academic Coursework",
-            "featured": false
-        },
-        {
-            "id": 13,
-            "slug": "custom-wordpress-business-sites",
-            "title": "Custom WordPress Business Websites",
-            "category": "WordPress",
-            "projectType": "Client Project",
-            "technology": "WordPress",
-            "shortDescription": "Custom business websites, service booking portals, and SEO-friendly landing pages crafted with WordPress and Elementor Pro.",
-            "fullDescription": "Client and demonstration business websites delivered using WordPress CMS and Elementor Pro, covering service booking portals, chauffeur reservation sites, candidate submission forms, and responsive business landing pages.",
-            "features": [
-                "Responsive page layouts built with Elementor Pro",
-                "Booking and consultation request forms",
-                "On-page SEO configuration and clean permalinks",
-                "Image optimization and page caching setup"
-            ],
-            "techStack": [
-                "WordPress",
-                "Elementor Pro",
-                "CSS3",
-                "SEO"
-            ],
-            "frontendArchitecture": "WordPress theme customization, Elementor Pro visual builder, and custom CSS3.",
-            "links": {
-                "github": null,
-                "live": null,
-                "video": null,
-                "docs": null
-            },
-            "media": {
-                "cover": null,
-                "gallery": [],
-                "videos": []
-            },
-            "status": "Client Delivery",
             "featured": false
         },
         {

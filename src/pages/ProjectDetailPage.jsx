@@ -94,10 +94,9 @@ export default function ProjectDetailPage() {
     const isVideoHero = !hasHeroImage && media.videos.length > 0;
     const primaryVideo = isVideoHero ? media.videos[0] : null;
 
-    // Show gallery section if there are multiple screenshots OR a single gallery image distinct from cover
-    const showGallerySection =
-        media.gallery.length > 1 ||
-        (media.gallery.length === 1 && media.gallery[0].src !== media.cover);
+    // Show gallery section ONLY for screenshots not already displayed as the primary preview image
+    const galleryForGrid = media.gallery.filter((item) => item.src !== media.previewImage);
+    const showGallerySection = galleryForGrid.length > 0;
 
     // Show videos section if videos exist AND aren't already the sole video rendered in hero
     const remainingVideos = isVideoHero ? media.videos.slice(1) : media.videos;
@@ -327,7 +326,7 @@ export default function ProjectDetailPage() {
                                     </span>
                                 </div>
                                 <div className="case-gallery-grid">
-                                    {media.gallery.map((item, idx) => (
+                                    {galleryForGrid.map((item, idx) => (
                                         <button
                                             key={`${item.src}-${idx}`}
                                             type="button"

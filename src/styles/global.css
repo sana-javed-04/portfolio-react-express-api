@@ -601,9 +601,9 @@ body.light-mode .header.scrolled {
 
 .nav-submenu {
     position: absolute;
-    top: calc(100% + 10px);
+    top: calc(100% + 8px);
     left: 0;
-    min-width: 190px;
+    min-width: 196px;
     background: var(--bg-card);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-sm);
@@ -611,15 +611,16 @@ body.light-mode .header.scrolled {
     box-shadow: var(--shadow-lg);
     opacity: 0;
     visibility: hidden;
+    pointer-events: none;
     transform: translateY(6px);
     transition: all var(--transition-fast);
     z-index: 1200;
 }
 
-.nav-dropdown-item.dropdown-open .nav-submenu,
-.nav-dropdown-item:focus-within .nav-submenu {
+.nav-dropdown-item.dropdown-open .nav-submenu {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
     transform: translateY(0);
 }
 
@@ -3604,6 +3605,15 @@ body.light-mode .js-icon { color: #ca8a04; }
     }
 
     .nav-whatsapp-btn span {
+        display: none;
+    }
+
+    .brand-name {
+        white-space: nowrap;
+        font-size: 1.12rem;
+    }
+
+    .brand-role-badge {
         display: none;
     }
 

@@ -45,9 +45,14 @@ export default function Footer() {
                     </div>
 
                     <div className="footer-headline-cta">
-                        <a href={`mailto:${email}`} className="btn-footer-email">
-                            <FaEnvelope className="email-icon" />
-                            <span>{email}</span>
+                        <a
+                            href={whatsappUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="btn-footer-email"
+                        >
+                            <FaWhatsapp className="email-icon" />
+                            <span>Chat on WhatsApp</span>
                         </a>
                     </div>
                 </div>
@@ -101,6 +106,9 @@ export default function Footer() {
                         <div className="footer-social-badges">
                             <a href={whatsappUrl} target="_blank" rel="noreferrer" className="social-badge-link" aria-label="WhatsApp Chat">
                                 <FaWhatsapp /> <span>WhatsApp</span>
+                            </a>
+                            <a href={`mailto:${email}`} className="social-badge-link" aria-label="Email Address">
+                                <FaEnvelope /> <span>{email}</span>
                             </a>
                             <a href={github} target="_blank" rel="noreferrer" className="social-badge-link" aria-label="GitHub Profile">
                                 <FaGithub /> <span>GitHub</span>

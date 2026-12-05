@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { FaChevronDown, FaWhatsapp } from "react-icons/fa";
+import { FaChevronDown, FaWhatsapp, FaBars, FaTimes } from "react-icons/fa";
 import ThemeToggle from "./ThemeToggle";
 import { portfolioData } from "../data/portfolioData";
 
@@ -43,8 +43,19 @@ export default function Navbar() {
             }
         }
 
+        function handleKeyDown(e) {
+            if (e.key === "Escape") {
+                setAboutDropdownOpen(false);
+                setMenuOpen(false);
+            }
+        }
+
         document.addEventListener("click", handleClick);
-        return () => document.removeEventListener("click", handleClick);
+        window.addEventListener("keydown", handleKeyDown);
+        return () => {
+            document.removeEventListener("click", handleClick);
+            window.removeEventListener("keydown", handleKeyDown);
+        };
     }, []);
 
     useEffect(() => {
@@ -101,8 +112,12 @@ export default function Navbar() {
 
                         <li
                             className={`nav-dropdown-item ${aboutDropdownOpen ? "dropdown-open" : ""}`}
-                            onMouseEnter={() => setAboutDropdownOpen(true)}
-                            onMouseLeave={() => setAboutDropdownOpen(false)}
+                            onMouseEnter={() => {
+                                if (window.innerWidth > 768) setAboutDropdownOpen(true);
+                            }}
+                            onMouseLeave={() => {
+                                if (window.innerWidth > 768) setAboutDropdownOpen(false);
+                            }}
                         >
                             <div className="nav-dropdown-trigger-row">
                                 <Link
@@ -200,7 +215,7 @@ export default function Navbar() {
                         aria-label="Toggle navigation menu"
                         aria-expanded={menuOpen}
                     >
-                        <span className={menuOpen ? "hamburger-line open" : "hamburger-line"}></span>
+                        {menuOpen ? <FaTimes /> : <FaBars />}
                     </button>
                 </div>
             </div>
