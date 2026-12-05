@@ -35,6 +35,19 @@ export async function getSkills() {
     return portfolioData.skills || [];
 }
 
+// ================= GitHub Auto-Discovery Config =================
+export async function getGithubDiscoveryConfig() {
+    return portfolioData.githubDiscovery || {
+        username: "sana-javed-04",
+        enabled: true,
+        excludeForks: true,
+        cacheDurationMinutes: 30,
+        hiddenRepos: [],
+        excludedKeywords: [],
+        repoOverrides: {}
+    };
+}
+
 // ================= Projects =================
 export async function getProjects() {
     return portfolioData.projects || [];
@@ -46,6 +59,7 @@ export async function getProjectBySlug(slug) {
     return portfolioData.projects.find(p =>
         (p.slug && p.slug.toLowerCase() === cleanSlug) ||
         String(p.id) === cleanSlug ||
+        (Array.isArray(p.aliases) && p.aliases.some(alias => alias.toLowerCase() === cleanSlug)) ||
         p.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") === cleanSlug
     ) || null;
 }

@@ -1,18 +1,39 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { FaGithub, FaExternalLinkAlt, FaArrowLeft, FaCheck, FaServer, FaDatabase, FaLayerGroup, FaCodeBranch } from "react-icons/fa";
+import {
+    FaGithub,
+    FaExternalLinkAlt,
+    FaArrowLeft,
+    FaCheck,
+    FaServer,
+    FaDatabase,
+    FaLayerGroup,
+    FaCodeBranch,
+    FaPlayCircle,
+    FaBook,
+    FaExpandAlt
+} from "react-icons/fa";
 import SEO from "../components/SEO";
+import AdaptiveImage from "../components/AdaptiveImage";
+import MediaLightbox from "../components/MediaLightbox";
 import { getProjectBySlug, getProjects } from "../api/portfolioApi";
+import {
+    normalizeProjectCategory,
+    normalizeProjectLinks,
+    normalizeProjectMedia
+} from "../utils/projectHelpers";
 
 export default function ProjectDetailPage() {
     const { slug } = useParams();
     const [project, setProject] = useState(null);
     const [allProjects, setAllProjects] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [lightboxIndex, setLightboxIndex] = useState(null);
 
     useEffect(() => {
         async function loadProjectData() {
             setLoading(true);
+            setLightboxIndex(null);
             try {
                 const [found, list] = await Promise.all([
                     getProjectBySlug(slug),
@@ -53,29 +74,48 @@ export default function ProjectDetailPage() {
         );
     }
 
-    const hasLiveDemo = Boolean(project.liveUrl && project.liveUrl !== "#");
-    const githubLink = project.githubUrl || (project.github && project.github !== "#" ? project.github : null);
-    const videoSrc = project.demoVideo || project.video;
-    const coverImage = project.modalImage || project.cardImage || project.thumbnail;
-    const gallery = project.gallery || project.images || [];
+    const category = normalizeProjectCategory(project.category);
+    const links = normalizeProjectLinks(project);
+    const media = normalizeProjectMedia(project);
 
-    const projectDescription = project.fullDescription || project.details || project.description;
-    const hasTechnicalSpecs = Boolean(
-        project.frontendArchitecture || project.backendArchitecture ||
-        project.databaseIntegration || project.apiFunctionality ||
-        project.frontend || project.backend || project.database
+    const projectDescription =
+        project.fullDescription || project.details || project.description || null;
+
+    const frontendLayer = project.frontendArchitecture || project.frontend || null;
+    const backendLayer = project.backendArchitecture || project.backend || null;
+    const databaseLayer = project.databaseIntegration || project.database || null;
+    const apiLayer = project.apiFunctionality || null;
+
+    const hasArchitectureDetails = Boolean(
+        frontendLayer || backendLayer || databaseLayer || apiLayer
     );
 
-    // Related projects for bottom exploration
+    const hasHeroImage = Boolean(media.previewImage);
+    const isVideoHero = !hasHeroImage && media.videos.length > 0;
+    const primaryVideo = isVideoHero ? media.videos[0] : null;
+
+    // Show gallery section if there are multiple screenshots OR a single gallery image distinct from cover
+    const showGallerySection =
+        media.gallery.length > 1 ||
+        (media.gallery.length === 1 && media.gallery[0].src !== media.cover);
+
+    // Show videos section if videos exist AND aren't already the sole video rendered in hero
+    const remainingVideos = isVideoHero ? media.videos.slice(1) : media.videos;
+    const showVideosSection = remainingVideos.length > 0;
+
     const relatedProjects = allProjects
-        .filter((p) => p.slug !== project.slug && (p.category === project.category || p.featured))
+        .filter(
+            (p) =>
+                p.slug !== project.slug &&
+                (normalizeProjectCategory(p.category) === category || p.featured)
+        )
         .slice(0, 3);
 
     const projectSchema = {
         "@context": "https://schema.org",
         "@type": "SoftwareSourceCode",
         name: project.title,
-        description: project.shortDescription || project.description,
+        description: project.shortDescription || projectDescription || project.title,
         author: {
             "@type": "Person",
             name: "Sana Javed",
@@ -85,19 +125,24 @@ export default function ProjectDetailPage() {
         programmingLanguage: (project.techStack || []).join(", ")
     };
 
+    function openLightboxBySrc(src) {
+        const idx = media.lightboxItems.findIndex((item) => item.src === src);
+        setLightboxIndex(idx >= 0 ? idx : 0);
+    }
+
     return (
         <main className="editorial-case-study-page" id="main-content">
             <SEO
                 title={`${project.title} — Case Study`}
-                description={project.shortDescription || project.description}
+                description={project.shortDescription || projectDescription}
                 canonical={`/projects/${project.slug}`}
-                ogImage={coverImage || "/images/og-preview.png"}
+                ogImage={media.previewImage || "/images/og-preview.png"}
                 ogType="article"
                 schema={projectSchema}
             />
 
             <div className="container case-study-container">
-                {/* Breadcrumb Back Button */}
+                {/* Breadcrumb Back Navigation */}
                 <div className="case-study-nav-bar" data-aos="fade-down">
                     <Link to="/projects" className="back-link">
                         <FaArrowLeft className="back-icon" />
@@ -109,9 +154,13 @@ export default function ProjectDetailPage() {
                 {/* Case Study Header Banner */}
                 <header className="case-study-header" data-aos="fade-up">
                     <div className="header-meta-tags">
-                        <span className="meta-pill category-pill">{project.category || "Full-Stack Web"}</span>
-                        {project.projectType && <span className="meta-pill type-pill">{project.projectType}</span>}
-                        {project.status && <span className="meta-pill status-pill">{project.status}</span>}
+                        <span className="meta-pill category-pill">{category}</span>
+                        {project.projectType && (
+                            <span className="meta-pill type-pill">{project.projectType}</span>
+                        )}
+                        {project.status && (
+                            <span className="meta-pill status-pill">{project.status}</span>
+                        )}
                     </div>
 
                     <h1 className="case-study-title">{project.title}</h1>
@@ -120,65 +169,108 @@ export default function ProjectDetailPage() {
                         <p className="case-study-subtitle">{project.shortDescription}</p>
                     )}
 
-                    {/* Action Links Bar */}
-                    <div className="case-study-action-bar">
-                        {hasLiveDemo && (
-                            <a
-                                href={project.liveUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="btn-case-action primary-action"
-                            >
-                                <span>Visit Live Application</span>
-                                <FaExternalLinkAlt />
-                            </a>
-                        )}
+                    {/* Strictly Optional Action Links Bar */}
+                    {(links.live || links.github || links.video || links.docs) && (
+                        <div className="case-study-action-bar">
+                            {links.live && (
+                                <a
+                                    href={links.live}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="btn-case-action primary-action"
+                                >
+                                    <span>Live Demo</span>
+                                    <FaExternalLinkAlt />
+                                </a>
+                            )}
 
-                        {githubLink && (
-                            <a
-                                href={githubLink}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="btn-case-action secondary-action"
-                            >
-                                <FaGithub />
-                                <span>Explore GitHub Source</span>
-                            </a>
-                        )}
-                    </div>
+                            {links.github && (
+                                <a
+                                    href={links.github}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="btn-case-action secondary-action"
+                                >
+                                    <FaGithub />
+                                    <span>Source Code</span>
+                                </a>
+                            )}
+
+                            {links.video && (
+                                <a
+                                    href={links.video}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="btn-case-action secondary-action"
+                                >
+                                    <FaPlayCircle />
+                                    <span>Watch Demo</span>
+                                </a>
+                            )}
+
+                            {links.docs && (
+                                <a
+                                    href={links.docs}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="btn-case-action secondary-action"
+                                >
+                                    <FaBook />
+                                    <span>Documentation</span>
+                                </a>
+                            )}
+                        </div>
+                    )}
                 </header>
 
-                {/* Primary Media Showcase */}
-                <section className="case-study-hero-media" data-aos="fade-up">
-                    {videoSrc ? (
-                        <div className="video-player-frame">
-                            <video
-                                controls
-                                preload="metadata"
-                                playsInline
-                                className="showcase-video"
+                {/* Primary Media Showcase (rendered ONLY when cover/preview image or primary video exists) */}
+                {(hasHeroImage || primaryVideo) && (
+                    <section className="case-study-hero-media" data-aos="fade-up">
+                        {hasHeroImage ? (
+                            <button
+                                type="button"
+                                className="cover-image-frame interactive-cover-btn"
+                                onClick={() => openLightboxBySrc(media.previewImage)}
+                                aria-label={`Inspect ${project.title} showcase in full lightbox`}
                             >
-                                <source src={videoSrc} type="video/mp4" />
-                                Your browser does not support the video tag.
-                            </video>
-                        </div>
-                    ) : coverImage ? (
-                        <div className="cover-image-frame">
-                            <img
-                                src={coverImage}
-                                alt={`${project.title} application screenshot`}
-                                className="showcase-cover-image"
-                                loading="eager"
-                            />
-                        </div>
-                    ) : null}
-                </section>
+                                <AdaptiveImage
+                                    src={media.previewImage}
+                                    alt={`${project.title} primary showcase`}
+                                    className="showcase-cover-image"
+                                    loading="eager"
+                                    showFullPageBadge
+                                />
+                                <span className="expand-media-badge">
+                                    <FaExpandAlt /> View Full Size
+                                </span>
+                            </button>
+                        ) : primaryVideo ? (
+                            <div className="video-player-frame">
+                                <video
+                                    controls
+                                    preload="metadata"
+                                    playsInline
+                                    poster={primaryVideo.poster || undefined}
+                                    className="showcase-video"
+                                >
+                                    <source src={primaryVideo.src} type="video/mp4" />
+                                    Your browser does not support video playback.
+                                </video>
+                                {(primaryVideo.caption || primaryVideo.description) && (
+                                    <div className="media-caption-bar">
+                                        {primaryVideo.caption && <strong>{primaryVideo.caption}</strong>}
+                                        {primaryVideo.description && <p>{primaryVideo.description}</p>}
+                                    </div>
+                                )}
+                            </div>
+                        ) : null}
+                    </section>
+                )}
 
                 {/* Two-Column Case Study Body */}
                 <div className="case-study-body-grid">
-                    {/* Left Column: Narrative & Technical Depth */}
+                    {/* Left Column: Strictly Conditional Narrative & Media Sections */}
                     <div className="case-study-narrative">
-                        {/* 1. Overview */}
                         {projectDescription && (
                             <section className="narrative-section">
                                 <h2 className="section-heading">Project Overview</h2>
@@ -186,7 +278,6 @@ export default function ProjectDetailPage() {
                             </section>
                         )}
 
-                        {/* 2. Problem Statement */}
                         {project.problemStatement && (
                             <section className="narrative-section problem-box">
                                 <div className="section-label-tag">THE PROBLEM</div>
@@ -195,23 +286,23 @@ export default function ProjectDetailPage() {
                             </section>
                         )}
 
-                        {/* 3. Engineering Solution */}
                         {project.solution && (
                             <section className="narrative-section solution-box">
                                 <div className="section-label-tag">THE ENGINEERING SOLUTION</div>
-                                <h2 className="section-heading">Architectural Solution</h2>
+                                <h2 className="section-heading">Solution</h2>
                                 <p className="narrative-paragraph">{project.solution}</p>
                             </section>
                         )}
 
-                        {/* 4. Key Features & Capabilities */}
-                        {project.features && project.features.length > 0 && (
+                        {Array.isArray(project.features) && project.features.length > 0 && (
                             <section className="narrative-section">
-                                <h2 className="section-heading">Key Features &amp; Implementation</h2>
+                                <h2 className="section-heading">Key Features</h2>
                                 <ul className="features-checklist">
                                     {project.features.map((feature, idx) => (
                                         <li key={idx} className="feature-item">
-                                            <span className="check-bullet"><FaCheck /></span>
+                                            <span className="check-bullet">
+                                                <FaCheck />
+                                            </span>
                                             <span className="feature-text">{feature}</span>
                                         </li>
                                     ))}
@@ -219,27 +310,79 @@ export default function ProjectDetailPage() {
                             </section>
                         )}
 
-                        {/* 5. Development Challenges */}
                         {project.developmentChallenges && (
                             <section className="narrative-section challenges-box">
-                                <h2 className="section-heading">Technical Challenges &amp; Key Decisions</h2>
+                                <h2 className="section-heading">Challenges &amp; Solutions</h2>
                                 <p className="narrative-paragraph">{project.developmentChallenges}</p>
                             </section>
                         )}
 
-                        {/* 6. Additional Gallery Screenshots */}
-                        {gallery.length > 1 && (
+                        {/* Interactive Screenshots Gallery */}
+                        {showGallerySection && (
                             <section className="narrative-section">
-                                <h2 className="section-heading">Interface Gallery</h2>
+                                <div className="gallery-section-header">
+                                    <h2 className="section-heading">Screenshots Gallery</h2>
+                                    <span className="gallery-count-label">
+                                        Click any image to inspect full size
+                                    </span>
+                                </div>
                                 <div className="case-gallery-grid">
-                                    {gallery.map((imgUrl, i) => (
-                                        <div key={i} className="gallery-item-frame">
-                                            <img
-                                                src={imgUrl}
-                                                alt={`${project.title} screenshot ${i + 1}`}
-                                                loading="lazy"
-                                                className="gallery-thumbnail"
-                                            />
+                                    {media.gallery.map((item, idx) => (
+                                        <button
+                                            key={`${item.src}-${idx}`}
+                                            type="button"
+                                            className="gallery-item-frame"
+                                            onClick={() => openLightboxBySrc(item.src)}
+                                            aria-label={`Open ${item.caption} in lightbox`}
+                                        >
+                                            <div className="gallery-thumb-stage">
+                                                <AdaptiveImage
+                                                    src={item.src}
+                                                    alt={item.caption}
+                                                    loading="lazy"
+                                                    className="gallery-thumbnail"
+                                                    showFullPageBadge
+                                                />
+                                            </div>
+                                            {(item.caption || item.description) && (
+                                                <div className="gallery-item-caption">
+                                                    {item.caption && <strong>{item.caption}</strong>}
+                                                    {item.description && <span>{item.description}</span>}
+                                                </div>
+                                            )}
+                                        </button>
+                                    ))}
+                                </div>
+                            </section>
+                        )}
+
+                        {/* Video Demonstrations Section */}
+                        {showVideosSection && (
+                            <section className="narrative-section">
+                                <h2 className="section-heading">
+                                    {remainingVideos.length > 1
+                                        ? "Video Demonstrations"
+                                        : "Video Demonstration"}
+                                </h2>
+                                <div className="case-videos-stack">
+                                    {remainingVideos.map((vid, idx) => (
+                                        <div key={`${vid.src}-${idx}`} className="video-player-frame">
+                                            <video
+                                                controls
+                                                preload="metadata"
+                                                playsInline
+                                                poster={vid.poster || undefined}
+                                                className="showcase-video"
+                                            >
+                                                <source src={vid.src} type="video/mp4" />
+                                                Your browser does not support video playback.
+                                            </video>
+                                            {(vid.caption || vid.description) && (
+                                                <div className="media-caption-bar">
+                                                    {vid.caption && <strong>{vid.caption}</strong>}
+                                                    {vid.description && <p>{vid.description}</p>}
+                                                </div>
+                                            )}
                                         </div>
                                     ))}
                                 </div>
@@ -252,60 +395,60 @@ export default function ProjectDetailPage() {
                         <div className="sticky-specs-card">
                             <h3 className="specs-card-title">Technical Specifications</h3>
 
-                            {/* Tech Stack Pills */}
-                            {project.techStack && project.techStack.length > 0 && (
+                            {Array.isArray(project.techStack) && project.techStack.length > 0 && (
                                 <div className="spec-group">
                                     <span className="spec-label">TECHNOLOGY STACK</span>
                                     <div className="spec-pills-list">
                                         {project.techStack.map((tech) => (
-                                            <span key={tech} className="spec-pill">{tech}</span>
+                                            <span key={tech} className="spec-pill">
+                                                {tech}
+                                            </span>
                                         ))}
                                     </div>
                                 </div>
                             )}
 
-                            {/* Architectural Layers */}
-                            {hasTechnicalSpecs && (
+                            {hasArchitectureDetails && (
                                 <div className="spec-group architecture-details">
-                                    <span className="spec-label">SYSTEM ARCHITECTURE</span>
+                                    <span className="spec-label">ARCHITECTURE &amp; LAYERS</span>
 
-                                    {(project.frontendArchitecture || project.frontend) && (
+                                    {frontendLayer && (
                                         <div className="arch-row">
                                             <div className="arch-header">
                                                 <FaLayerGroup className="arch-icon" />
-                                                <strong>Frontend Layer</strong>
+                                                <strong>Frontend</strong>
                                             </div>
-                                            <p>{project.frontendArchitecture || project.frontend}</p>
+                                            <p>{frontendLayer}</p>
                                         </div>
                                     )}
 
-                                    {(project.backendArchitecture || project.backend) && (
+                                    {backendLayer && (
                                         <div className="arch-row">
                                             <div className="arch-header">
                                                 <FaServer className="arch-icon" />
-                                                <strong>Backend &amp; API Layer</strong>
+                                                <strong>Backend</strong>
                                             </div>
-                                            <p>{project.backendArchitecture || project.backend}</p>
+                                            <p>{backendLayer}</p>
                                         </div>
                                     )}
 
-                                    {(project.databaseIntegration || project.database) && (
+                                    {databaseLayer && (
                                         <div className="arch-row">
                                             <div className="arch-header">
                                                 <FaDatabase className="arch-icon" />
-                                                <strong>Database &amp; Data Model</strong>
+                                                <strong>Database Design</strong>
                                             </div>
-                                            <p>{project.databaseIntegration || project.database}</p>
+                                            <p>{databaseLayer}</p>
                                         </div>
                                     )}
 
-                                    {project.apiFunctionality && (
+                                    {apiLayer && (
                                         <div className="arch-row">
                                             <div className="arch-header">
                                                 <FaCodeBranch className="arch-icon" />
-                                                <strong>Endpoints &amp; Integration</strong>
+                                                <strong>API &amp; Integrations</strong>
                                             </div>
-                                            <p>{project.apiFunctionality}</p>
+                                            <p>{apiLayer}</p>
                                         </div>
                                     )}
                                 </div>
@@ -315,50 +458,76 @@ export default function ProjectDetailPage() {
                             <div className="spec-group metadata-rows">
                                 <div className="meta-info-row">
                                     <span>Category:</span>
-                                    <strong>{project.category || "Full-Stack"}</strong>
+                                    <strong>{category}</strong>
                                 </div>
-                                <div className="meta-info-row">
-                                    <span>Type:</span>
-                                    <strong>{project.projectType || "Personal Project"}</strong>
-                                </div>
-                                <div className="meta-info-row">
-                                    <span>Status:</span>
-                                    <strong>{project.status || "Completed"}</strong>
-                                </div>
+                                {project.projectType && (
+                                    <div className="meta-info-row">
+                                        <span>Type:</span>
+                                        <strong>{project.projectType}</strong>
+                                    </div>
+                                )}
+                                {project.status && (
+                                    <div className="meta-info-row">
+                                        <span>Status:</span>
+                                        <strong>{project.status}</strong>
+                                    </div>
+                                )}
                             </div>
 
-                            {/* External Links */}
-                            <div className="sidebar-links-group">
-                                {githubLink && (
-                                    <a
-                                        href={githubLink}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        className="btn-sidebar-link"
-                                    >
-                                        <FaGithub /> View Source on GitHub
-                                    </a>
-                                )}
-                                {hasLiveDemo && (
-                                    <a
-                                        href={project.liveUrl}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        className="btn-sidebar-link accent-link"
-                                    >
-                                        <FaExternalLinkAlt /> Launch Live Demo
-                                    </a>
-                                )}
-                            </div>
+                            {/* Sidebar Optional Links */}
+                            {(links.github || links.live || links.video || links.docs) && (
+                                <div className="sidebar-links-group">
+                                    {links.live && (
+                                        <a
+                                            href={links.live}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            className="btn-sidebar-link accent-link"
+                                        >
+                                            <FaExternalLinkAlt /> Live Demo
+                                        </a>
+                                    )}
+                                    {links.github && (
+                                        <a
+                                            href={links.github}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            className="btn-sidebar-link"
+                                        >
+                                            <FaGithub /> Source Code
+                                        </a>
+                                    )}
+                                    {links.video && (
+                                        <a
+                                            href={links.video}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            className="btn-sidebar-link"
+                                        >
+                                            <FaPlayCircle /> Watch Demo
+                                        </a>
+                                    )}
+                                    {links.docs && (
+                                        <a
+                                            href={links.docs}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            className="btn-sidebar-link"
+                                        >
+                                            <FaBook /> Documentation
+                                        </a>
+                                    )}
+                                </div>
+                            )}
                         </div>
                     </aside>
                 </div>
 
-                {/* Explore More Projects Section */}
+                {/* Related Projects */}
                 {relatedProjects.length > 0 && (
                     <section className="related-projects-section" data-aos="fade-up">
                         <div className="related-header">
-                            <h2>More Full-Stack Projects</h2>
+                            <h2>More Portfolio Projects</h2>
                             <Link to="/projects" className="explore-all-link">
                                 View Full Catalog &rarr;
                             </Link>
@@ -371,9 +540,13 @@ export default function ProjectDetailPage() {
                                     to={`/projects/${rel.slug}`}
                                     className="related-project-card"
                                 >
-                                    <span className="related-category">{rel.category}</span>
+                                    <span className="related-category">
+                                        {normalizeProjectCategory(rel.category)}
+                                    </span>
                                     <h4 className="related-title">{rel.title}</h4>
-                                    <p className="related-desc">{rel.shortDescription || rel.description}</p>
+                                    <p className="related-desc">
+                                        {rel.shortDescription || rel.description}
+                                    </p>
                                     <span className="related-cta">Read Case Study &rarr;</span>
                                 </Link>
                             ))}
@@ -381,6 +554,14 @@ export default function ProjectDetailPage() {
                     </section>
                 )}
             </div>
+
+            {/* Keyboard-Accessible Media Lightbox */}
+            <MediaLightbox
+                items={media.lightboxItems}
+                activeIndex={lightboxIndex}
+                onClose={() => setLightboxIndex(null)}
+                onSelectIndex={setLightboxIndex}
+            />
         </main>
     );
 }

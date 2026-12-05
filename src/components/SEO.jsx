@@ -11,7 +11,7 @@ export default function SEO({
     const siteTitle = "Sana Javed | Full-Stack Web Developer";
     const fullTitle = title ? `${title} | Sana Javed` : siteTitle;
     const defaultDesc =
-        "Full-Stack Web Developer passionate about engineering scalable, responsive web applications from database to interface with React, Node.js, Express, and MongoDB.";
+        "Full-Stack Web Developer passionate about engineering scalable, responsive web applications from database to interface with React, TypeScript, Node.js, Express, and Supabase/PostgreSQL.";
     const metaDescription = description || defaultDesc;
     const siteUrl = "https://portfolio-react-express-api.vercel.app";
     const canonicalUrl = canonical ? `${siteUrl}${canonical}` : siteUrl;

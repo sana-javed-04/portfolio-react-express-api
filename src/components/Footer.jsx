@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { FaGithub, FaLinkedin, FaArrowUp, FaEnvelope } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaArrowUp, FaEnvelope, FaWhatsapp } from "react-icons/fa";
 import { getFooter, getContact } from "../api/portfolioApi";
 
 export default function Footer() {
@@ -27,6 +27,7 @@ export default function Footer() {
     };
 
     const email = contactData?.email || "sanajaved0411@gmail.com";
+    const whatsappUrl = contactData?.whatsappUrl || "https://wa.me/923257790143";
     const github = footerData?.github || "https://github.com/sana-javed-04";
     const linkedin = footerData?.linkedin || "https://www.linkedin.com/in/sana-javed-dev/";
     const fiverr = footerData?.fiverr || "https://www.fiverr.com/users/sanajaved_dev/";
@@ -34,12 +35,12 @@ export default function Footer() {
     return (
         <footer className="editorial-footer">
             <div className="container footer-container">
-                {/* Massive Callout Top Banner */}
+                {/* Callout Top Banner */}
                 <div className="footer-headline-banner">
                     <div className="headline-text-group">
                         <span className="footer-eyebrow">READY TO COLLABORATE?</span>
                         <h2 className="footer-main-headline">
-                            Let's build scalable web products that <span className="highlight-text">make an impact.</span>
+                            Let&apos;s build scalable web products that <span className="highlight-text">make an impact.</span>
                         </h2>
                     </div>
 
@@ -62,7 +63,7 @@ export default function Footer() {
                             <span className="brand-tagline">FULL-STACK WEB DEVELOPER</span>
                         </div>
                         <p className="footer-bio-summary">
-                            Architecting resilient, production-ready web applications with clean React frontends, robust Express/Node.js REST APIs, and scalable MongoDB databases.
+                            Building responsive, full-stack web applications with React.js, TypeScript, Node.js, Express REST APIs, and PostgreSQL / Supabase.
                         </p>
                         <div className="footer-status-indicator">
                             <span className="indicator-dot"></span>
@@ -74,12 +75,11 @@ export default function Footer() {
                     <div className="footer-col">
                         <h4 className="footer-col-heading">NAVIGATION</h4>
                         <ul className="footer-links-list">
-                            <li><Link to="/">Home Overview</Link></li>
-                            <li><Link to="/about">About &amp; Background</Link></li>
-                            <li><Link to="/projects">Full-Stack Projects</Link></li>
-                            <li><Link to="/experience">Internships &amp; Experience</Link></li>
-                            <li><Link to="/certificates">Verified Certifications</Link></li>
-                            <li><Link to="/contact">Contact &amp; Inquiries</Link></li>
+                            <li><Link to="/">Home</Link></li>
+                            <li><Link to="/about">About</Link></li>
+                            <li><Link to="/services">Services</Link></li>
+                            <li><Link to="/projects">Projects</Link></li>
+                            <li><Link to="/contact">Contact</Link></li>
                         </ul>
                     </div>
 
@@ -89,8 +89,8 @@ export default function Footer() {
                         <ul className="footer-links-list">
                             <li><Link to="/projects/shareshelf">ShareShelf Platform</Link></li>
                             <li><Link to="/projects/hissaclub">HissaClub Ledger</Link></li>
-                            <li><Link to="/projects/scentsation-perfume-ecommerce">Scentsation Store</Link></li>
-                            <li><Link to="/projects/smart-career-guidance-platform">Career Guidance Hub</Link></li>
+                            <li><Link to="/projects/aura-atelier-fragrance-ecommerce">AURA ATELIER Store</Link></li>
+                            <li><Link to="/projects/pulsefit-elite-club">PulseFit Elite Club</Link></li>
                             <li><Link to="/projects/autolux-car-dealership">AutoLux Dealership</Link></li>
                         </ul>
                     </div>
@@ -99,6 +99,9 @@ export default function Footer() {
                     <div className="footer-col">
                         <h4 className="footer-col-heading">CONNECT &amp; SOCIAL</h4>
                         <div className="footer-social-badges">
+                            <a href={whatsappUrl} target="_blank" rel="noreferrer" className="social-badge-link" aria-label="WhatsApp Chat">
+                                <FaWhatsapp /> <span>WhatsApp</span>
+                            </a>
                             <a href={github} target="_blank" rel="noreferrer" className="social-badge-link" aria-label="GitHub Profile">
                                 <FaGithub /> <span>GitHub</span>
                             </a>
@@ -118,13 +121,14 @@ export default function Footer() {
 
                 <div className="footer-divider subtle-divider"></div>
 
-                {/* Bottom Bar: Copyright & Back-to-Top */}
+                {/* Bottom Bar */}
                 <div className="footer-bottom-bar">
                     <p className="copyright-text">
                         © {new Date().getFullYear()} Sana Javed. Built with React.js, Express &amp; Modern CSS.
                     </p>
 
                     <button
+                        type="button"
                         onClick={scrollToTop}
                         className="btn-back-to-top"
                         aria-label="Scroll back to top of page"

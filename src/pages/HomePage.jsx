@@ -25,23 +25,11 @@ export default function HomePage() {
             setAbout(aboutData);
             setInternships(internshipsData || []);
 
-            // Prioritize the 3 flagship projects (ShareShelf, HissaClub, Scentsation)
+            // Showcase projects marked `featured: true` dynamically (no hardcoded slugs)
             const all = projectsData || [];
             setTotalProjectsCount(all.length);
-            const flagships = all.filter((p) =>
-                p.slug === "shareshelf" ||
-                p.slug === "hissaclub" ||
-                p.slug === "scentsation-perfume-ecommerce"
-            );
-            const others = all.filter((p) =>
-                p.featured &&
-                p.slug !== "shareshelf" &&
-                p.slug !== "hissaclub" &&
-                p.slug !== "scentsation-perfume-ecommerce"
-            );
-
-            // Display top 3 flagship projects plus next top featured
-            setFeaturedProjects([...flagships, ...others].slice(0, 4));
+            const featured = all.filter((p) => p.featured);
+            setFeaturedProjects((featured.length > 0 ? featured : all).slice(0, 4));
         }
         loadHomeData();
     }, []);

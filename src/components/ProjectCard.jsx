@@ -1,40 +1,99 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { FaGithub, FaExternalLinkAlt, FaArrowRight } from "react-icons/fa";
+import {
+    FaGithub,
+    FaExternalLinkAlt,
+    FaArrowRight,
+    FaPlayCircle,
+    FaBook,
+    FaImages
+} from "react-icons/fa";
+import AdaptiveImage from "./AdaptiveImage";
+import {
+    normalizeProjectCategory,
+    normalizeProjectLinks,
+    normalizeProjectMedia
+} from "../utils/projectHelpers";
 
 export default function ProjectCard({ project }) {
+    const [imageBroken, setImageBroken] = useState(false);
+
     const detailUrl = `/projects/${project.slug || project.id}`;
-    const hasLiveDemo = Boolean(project.liveUrl && project.liveUrl !== "#");
-    const githubLink = project.githubUrl || (project.github && project.github !== "#" ? project.github : null);
-    const imageSrc = project.thumbnail || project.cardImage || project.modalImage;
+    const category = normalizeProjectCategory(project.category);
+    const links = normalizeProjectLinks(project);
+    const media = normalizeProjectMedia(project);
+
+    const hasPreviewImage = Boolean(media.previewImage) && !imageBroken;
+    const isVideoOnly = !hasPreviewImage && media.hasVideos;
+
+    const screenCount = media.gallery.length;
+    const videoCount = media.videos.length;
+
+    function renderTypographyCover() {
+        return (
+            <div className="project-typography-cover">
+                <div className="typo-cover-grid-bg" aria-hidden="true"></div>
+                <div className="typo-cover-inner">
+                    <div className="typo-cover-top">
+                        <span className="typo-cover-tech">
+                            {project.technology || project.techStack?.[0] || category}
+                        </span>
+                        {isVideoOnly && (
+                            <span className="typo-video-badge">
+                                <FaPlayCircle /> Video Demo
+                            </span>
+                        )}
+                    </div>
+                    <span className="typo-cover-title">{project.title}</span>
+                    <span className="typo-cover-meta">
+                        {project.status || project.projectType || category}
+                    </span>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <article className="editorial-project-card" data-aos="fade-up">
-            <Link to={detailUrl} className="project-media-wrapper" aria-label={`View details for ${project.title}`}>
-                {imageSrc ? (
-                    <img
-                        src={imageSrc}
-                        alt={project.title}
-                        width="600"
-                        height="380"
-                        loading="lazy"
-                        className="project-image"
-                    />
+            <Link
+                to={detailUrl}
+                className="project-media-wrapper"
+                aria-label={`View details for ${project.title}`}
+            >
+                {hasPreviewImage ? (
+                    <div className="project-media-frame">
+                        <AdaptiveImage
+                            src={media.previewImage}
+                            alt={`${project.title} preview`}
+                            className="project-image"
+                            loading="lazy"
+                            showFullPageBadge
+                            onFallback={() => {
+                                setImageBroken(true);
+                                return renderTypographyCover();
+                            }}
+                        />
+                    </div>
                 ) : (
-                    <div className="project-placeholder">
-                        <span className="placeholder-icon">
-                            {project.category === "Mobile Apps"
-                                ? "📱"
-                                : project.category === "Backend & Database" || project.category === "Full-Stack Web App"
-                                ? "⚡"
-                                : project.category === "Python & C++"
-                                ? "🐍"
-                                : project.category === "WordPress"
-                                ? "🌐"
-                                : "💻"}
-                        </span>
-                        <span className="placeholder-category">{project.category || "Full-Stack Project"}</span>
+                    renderTypographyCover()
+                )}
+
+                {/* Subtle media count indicator when multiple assets exist */}
+                {(screenCount > 1 || (hasPreviewImage && videoCount > 0)) && (
+                    <div className="card-media-badges">
+                        {screenCount > 1 && (
+                            <span className="card-media-chip">
+                                <FaImages /> {screenCount} Screens
+                            </span>
+                        )}
+                        {hasPreviewImage && videoCount > 0 && (
+                            <span className="card-media-chip video-chip">
+                                <FaPlayCircle /> {videoCount > 1 ? `${videoCount} Videos` : "Video"}
+                            </span>
+                        )}
                     </div>
                 )}
+
                 <div className="media-overlay">
                     <span className="view-case-study-badge">
                         Read Case Study <FaArrowRight />
@@ -44,7 +103,7 @@ export default function ProjectCard({ project }) {
 
             <div className="project-card-body">
                 <div className="project-card-meta">
-                    <span className="project-category-tag">{project.category || "Full-Stack Web"}</span>
+                    <span className="project-category-tag">{category}</span>
                     {project.projectType && (
                         <span className="project-type-tag">{project.projectType}</span>
                     )}
@@ -54,11 +113,13 @@ export default function ProjectCard({ project }) {
                     <Link to={detailUrl}>{project.title}</Link>
                 </h3>
 
-                <p className="project-description">
-                    {project.shortDescription || project.description}
-                </p>
+                {(project.shortDescription || project.description) && (
+                    <p className="project-description">
+                        {project.shortDescription || project.description}
+                    </p>
+                )}
 
-                {project.techStack && project.techStack.length > 0 && (
+                {Array.isArray(project.techStack) && project.techStack.length > 0 && (
                     <div className="project-tech-pills">
                         {project.techStack.slice(0, 5).map((tech) => (
                             <span key={tech} className="tech-pill">
@@ -78,33 +139,61 @@ export default function ProjectCard({ project }) {
                         Case Study <FaArrowRight />
                     </Link>
 
-                    <div className="project-external-links">
-                        {hasLiveDemo && (
-                            <a
-                                href={project.liveUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="icon-action-btn"
-                                aria-label={`Open live demo for ${project.title}`}
-                                title="Live Demo"
-                            >
-                                <FaExternalLinkAlt />
-                            </a>
-                        )}
+                    {(links.live || links.github || links.video || links.docs) && (
+                        <div className="project-external-links">
+                            {links.live && (
+                                <a
+                                    href={links.live}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="icon-action-btn"
+                                    aria-label={`Open live demo for ${project.title}`}
+                                    title="Live Demo"
+                                >
+                                    <FaExternalLinkAlt />
+                                </a>
+                            )}
 
-                        {githubLink && (
-                            <a
-                                href={githubLink}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="icon-action-btn"
-                                aria-label={`View GitHub repository for ${project.title}`}
-                                title="GitHub Code"
-                            >
-                                <FaGithub />
-                            </a>
-                        )}
-                    </div>
+                            {links.github && (
+                                <a
+                                    href={links.github}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="icon-action-btn"
+                                    aria-label={`View source code for ${project.title}`}
+                                    title="Source Code"
+                                >
+                                    <FaGithub />
+                                </a>
+                            )}
+
+                            {links.video && (
+                                <a
+                                    href={links.video}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="icon-action-btn"
+                                    aria-label={`Watch video demo for ${project.title}`}
+                                    title="Watch Demo"
+                                >
+                                    <FaPlayCircle />
+                                </a>
+                            )}
+
+                            {links.docs && (
+                                <a
+                                    href={links.docs}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="icon-action-btn"
+                                    aria-label={`Read documentation for ${project.title}`}
+                                    title="Documentation"
+                                >
+                                    <FaBook />
+                                </a>
+                            )}
+                        </div>
+                    )}
                 </div>
             </div>
         </article>
