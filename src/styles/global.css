@@ -630,6 +630,15 @@ body.light-mode .header.scrolled {
   z-index: 1200;
 }
 
+.nav-submenu::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 0;
+    right: 0;
+    height: 12px;
+}
+
 .nav-dropdown-item.dropdown-open .nav-submenu {
   opacity: 1;
   visibility: visible;
@@ -3012,6 +3021,41 @@ body.light-mode .js-icon {
   font-size: 0.94rem;
   color: var(--text-secondary);
   line-height: 1.65;
+  flex-grow: 1;
+}
+
+.service-cta-wrap {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.btn-service-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-subtle);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: all var(--transition-smooth);
+}
+
+.btn-service-whatsapp:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px -4px rgba(45, 212, 191, 0.35);
+}
+
+.service-wa-icon {
+  font-size: 1.05rem;
 }
 
 /* ======================================================

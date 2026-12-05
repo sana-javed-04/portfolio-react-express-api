@@ -99,6 +99,16 @@ export async function getContact() {
     return portfolioData.contact || {};
 }
 
+export function buildWhatsAppServiceUrl(serviceTitle) {
+    const base =
+        portfolioData.contact?.whatsappUrl ||
+        portfolioData.profile?.whatsappUrl ||
+        "https://wa.me/923257790143";
+    const title = serviceTitle || "Web Development";
+    const message = `Hi Sana! I'm interested in your ${title} service. I'd like to discuss my project requirements, pricing and availability.`;
+    return `${base}?text=${encodeURIComponent(message)}`;
+}
+
 // ================= Footer =================
 export async function getFooter() {
     return portfolioData.footer || {};
