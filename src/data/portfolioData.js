@@ -291,7 +291,7 @@ export const portfolioData = {
         docs: null,
       },
       media: {
-        cover: null,
+        cover: "/images/hissaclub.png",
         gallery: [],
         videos: [],
       },
@@ -334,12 +334,12 @@ export const portfolioData = {
         "Synchronizing live catalog inventory changes and review moderation from the Admin Console cleanly across shop and product detail views using LocalStorage event coordination.",
       links: {
         github: "https://github.com/sana-javed-04/perfume-website",
-        live: "https://perfume-website-ivory.vercel.app",
+        live: "https://perfume-gray-mu.vercel.app/",
         video: null,
         docs: null,
       },
       media: {
-        cover: null,
+        cover: "/images/perfume.png",
         gallery: [],
         videos: [],
       },
@@ -594,7 +594,7 @@ export const portfolioData = {
         docs: null,
       },
       media: {
-        cover: "/screenshots/homepage_dark_desktop.png",
+        cover: "/images/personal.png",
         gallery: [
           {
             type: "image",
@@ -694,7 +694,7 @@ export const portfolioData = {
         docs: null,
       },
       media: {
-        cover: null,
+        cover: "images/aura.png",
         gallery: [],
         videos: [],
       },
@@ -728,16 +728,16 @@ export const portfolioData = {
         docs: null,
       },
       media: {
-        cover: "/images/projects/bmi-1.png",
+        cover: "/images/bmi-2.png",
         gallery: [
           {
             type: "image",
-            src: "/images/projects/bmi-1.png",
+            src: "/images/bmi-1.png",
             caption: "BMI Calculator Welcome Screen",
           },
           {
             type: "image",
-            src: "/images/projects/bmi-2.png",
+            src: "/images/bmi-2.png",
             caption: "Interactive BMI Input Screen",
           },
         ],
@@ -842,11 +842,11 @@ export const portfolioData = {
         docs: null,
       },
       media: {
-        cover: null,
+        cover: "/images/pandai.png",
         gallery: [],
         videos: [
           {
-            src: "/images/projects/panda.mp4",
+            src: "/images/pandav.webm",
             poster: null,
             caption: "Animated Panda Login Interaction Demo",
             description:
@@ -972,7 +972,7 @@ export const portfolioData = {
         docs: null,
       },
       media: {
-        cover: "/images/Todo 1.png",
+        cover: "/images/Todo 2.png",
         gallery: [
           {
             type: "image",
@@ -1017,7 +1017,7 @@ export const portfolioData = {
         docs: null,
       },
       media: {
-        cover: "/images/Weather 1.png",
+        cover: "/images/Weather 2.png",
         gallery: [
           {
             type: "image",
