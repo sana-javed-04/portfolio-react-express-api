@@ -667,7 +667,59 @@ export const portfolioData = {
       status: "Completed",
       featured: true,
     },
-
+    {
+      id: 104,
+      slug: "cypher-pearls",
+      title: "CYPHER PEARLS — Custom Binary-Encoded Luxury Jewelry Studio",
+      category: "Frontend",
+      projectType: "E-Commerce & Interactive Product Studio",
+      technology: "React & TypeScript",
+      shortDescription:
+        "Interactive luxury jewelry storefront that encodes custom names, dates, and secret words into real-time 3D-styled binary pearl bracelet previews with direct WhatsApp order checkout.",
+      fullDescription:
+        "CYPHER PEARLS is a bespoke custom jewelry e-commerce platform combining minimalist luxury design with computer binary encoding. Customers enter any personal name, anniversary date, or private word into an interactive live studio that converts ASCII characters into physical bead patterns—Black Pearls representing 1, White Pearls representing 0, and spacer beads separating characters. Users can customize multiple bracelets with wrist sizing options, preview their exact bead layout in real time, and dispatch structured order slips with a complimentary Personalized Decode Card directly via WhatsApp.",
+      problemStatement:
+        "Conventional personalized jewelry relies on openly visible nameplates or generic letter beads that lack privacy, feel mass-produced, and offer no real-time visual preview of how custom text translates into the final physical piece.",
+      solution:
+        "Engineered an interactive browser-based Binary Jewelry Studio that translates text into live visual bead sequences with multi-item customization, dynamic pricing, and zero-friction WhatsApp order slip generation.",
+      features: [
+        "Real-time ASCII-to-Binary text encoder rendering interactive black (1), white (0), and spacer pearl sequences",
+        "Multi-bracelet customizer supporting distinct secret messages, wrist size selection, and live subtotal calculation",
+        "Automated complimentary Personalized Decode Card inclusion for every customized bracelet",
+        "Frictionless direct WhatsApp checkout formatting neat, itemized order slips without account sign-up",
+        "Luxury dark-and-gold editorial storefront aesthetic optimized across mobile, tablet, and desktop viewports",
+        "Instant binary decoder reference guide explaining the pearl encoding system to first-time buyers",
+      ],
+      techStack: [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "Lucide React",
+      ],
+      frontendArchitecture:
+        "Component-driven React & TypeScript single-page application built with Vite and Tailwind CSS, featuring a real-time binary string-to-bead rendering engine and responsive multi-item order state management.",
+      backendArchitecture: null,
+      databaseIntegration:
+        "Client-side reactive state and LocalStorage persistence for multi-bracelet custom configurations and checkout details.",
+      apiFunctionality:
+        "Automated WhatsApp click-to-chat deep link generator encoding wrist sizes, binary bead payloads, pricing, and delivery details into formatted order slips.",
+      developmentChallenges:
+        "Rendering variable-length binary character sequences into balanced, visually accurate circular/linear bracelet previews across narrow mobile screens while keeping multi-bracelet state editing intuitive.",
+      links: {
+        // github: "https://github.com/sana-javed-04/cypherpearls",
+        live: "https://cypherpearls.vercel.app/",
+        video: null,
+        docs: null,
+      },
+      media: {
+        cover: "/images/cypherpearls.png",
+        gallery: [],
+        videos: [],
+      },
+      status: "Completed",
+      featured: true,
+    },
     {
       id: 7,
       slug: "aura-studio-platform",
