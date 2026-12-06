@@ -242,6 +242,54 @@ export const portfolioData = {
       featured: true,
     },
     {
+      id: 103,
+      slug: "aura-atelier-fragrance-ecommerce",
+      aliases: ["scentsation-perfume-ecommerce"],
+      title: "AURA ATELIER — Luxury Niche Fragrance E-Commerce",
+      category: "Frontend",
+      projectType: "Personal Project",
+      technology: "JavaScript & Vite",
+      shortDescription:
+        "Luxury niche fragrance e-commerce web platform featuring olfactory scent pyramids, sliding cart & wishlist drawers, PIN-gated admin console, and direct WhatsApp checkout.",
+      fullDescription:
+        "AURA ATELIER is a bespoke luxury fragrance e-commerce storefront engineered with semantic HTML5, Vanilla JavaScript (ES6+), modular CSS3, and Vite. Built for speed without heavy frameworks, it features persistent cart and wishlist drawers, dynamic product detail pages with Top/Heart/Base olfactory note breakdowns and 50ml/100ml price multipliers, a PIN-gated admin catalog console, and structured WhatsApp concierge order dispatch.",
+      problemStatement:
+        "Standard e-commerce templates lack fragrance-specific sensory presentation such as scent note pyramids and volume pricing multipliers, while adding unnecessary bundle overhead for boutique storefronts.",
+      solution:
+        "Engineered a modular zero-framework storefront bundled with Vite featuring LocalStorage/SessionStorage persistence, dynamic URL-driven fragrance pages, inline review moderation, and automated WhatsApp order formatting.",
+      features: [
+        "Dynamic fragrance detail pages (product.html?id=...) with Top, Heart, and Base olfactory note timelines",
+        "Volume multiplier switching (50ml / 100ml) with live price updates and multi-angle image switching",
+        "Persistent sliding cart and wishlist drawers with live quantity controls and subtotals",
+        "PIN-gated Admin Console (admin.html) for catalog CRUD, stock automation, and review moderation",
+        "Direct WhatsApp concierge checkout generating structured multi-item order summaries",
+        "Dual Dark/Light luxury theme switching with CSS custom properties",
+      ],
+      techStack: ["HTML5", "CSS3", "JavaScript (ES6+)", "Vite", "LocalStorage"],
+      frontendArchitecture:
+        "Multi-page modular Vanilla JavaScript architecture (shop.js, product.js, admin.js) bundled with Vite and responsive CSS tokens across 320px mobile to desktop viewports.",
+      backendArchitecture: null,
+      databaseIntegration:
+        "Client-side LocalStorage & SessionStorage persistence engine managing cart items, wishlist state, catalog inventory, and per-product customer reviews.",
+      apiFunctionality:
+        "Automated WhatsApp click-to-chat deep link payload generation for instant concierge order routing.",
+      developmentChallenges:
+        "Synchronizing live catalog inventory changes and review moderation from the Admin Console cleanly across shop and product detail views using LocalStorage event coordination.",
+      links: {
+        github: "https://github.com/sana-javed-04/perfume-website",
+        live: "https://perfume-gray-mu.vercel.app/",
+        video: null,
+        docs: null,
+      },
+      media: {
+        cover: "/images/perfume.png",
+        gallery: [],
+        videos: [],
+      },
+      status: "Completed",
+      featured: true,
+    },
+    {
       id: 102,
       slug: "hissaclub",
       title: "HissaClub — Privacy-First Group Expense & Pool Platform",
@@ -292,54 +340,6 @@ export const portfolioData = {
       },
       media: {
         cover: "/images/hissaclub.png",
-        gallery: [],
-        videos: [],
-      },
-      status: "Completed",
-      featured: true,
-    },
-    {
-      id: 103,
-      slug: "aura-atelier-fragrance-ecommerce",
-      aliases: ["scentsation-perfume-ecommerce"],
-      title: "AURA ATELIER — Luxury Niche Fragrance E-Commerce",
-      category: "Frontend",
-      projectType: "Personal Project",
-      technology: "JavaScript & Vite",
-      shortDescription:
-        "Luxury niche fragrance e-commerce web platform featuring olfactory scent pyramids, sliding cart & wishlist drawers, PIN-gated admin console, and direct WhatsApp checkout.",
-      fullDescription:
-        "AURA ATELIER is a bespoke luxury fragrance e-commerce storefront engineered with semantic HTML5, Vanilla JavaScript (ES6+), modular CSS3, and Vite. Built for speed without heavy frameworks, it features persistent cart and wishlist drawers, dynamic product detail pages with Top/Heart/Base olfactory note breakdowns and 50ml/100ml price multipliers, a PIN-gated admin catalog console, and structured WhatsApp concierge order dispatch.",
-      problemStatement:
-        "Standard e-commerce templates lack fragrance-specific sensory presentation such as scent note pyramids and volume pricing multipliers, while adding unnecessary bundle overhead for boutique storefronts.",
-      solution:
-        "Engineered a modular zero-framework storefront bundled with Vite featuring LocalStorage/SessionStorage persistence, dynamic URL-driven fragrance pages, inline review moderation, and automated WhatsApp order formatting.",
-      features: [
-        "Dynamic fragrance detail pages (product.html?id=...) with Top, Heart, and Base olfactory note timelines",
-        "Volume multiplier switching (50ml / 100ml) with live price updates and multi-angle image switching",
-        "Persistent sliding cart and wishlist drawers with live quantity controls and subtotals",
-        "PIN-gated Admin Console (admin.html) for catalog CRUD, stock automation, and review moderation",
-        "Direct WhatsApp concierge checkout generating structured multi-item order summaries",
-        "Dual Dark/Light luxury theme switching with CSS custom properties",
-      ],
-      techStack: ["HTML5", "CSS3", "JavaScript (ES6+)", "Vite", "LocalStorage"],
-      frontendArchitecture:
-        "Multi-page modular Vanilla JavaScript architecture (shop.js, product.js, admin.js) bundled with Vite and responsive CSS tokens across 320px mobile to desktop viewports.",
-      backendArchitecture: null,
-      databaseIntegration:
-        "Client-side LocalStorage & SessionStorage persistence engine managing cart items, wishlist state, catalog inventory, and per-product customer reviews.",
-      apiFunctionality:
-        "Automated WhatsApp click-to-chat deep link payload generation for instant concierge order routing.",
-      developmentChallenges:
-        "Synchronizing live catalog inventory changes and review moderation from the Admin Console cleanly across shop and product detail views using LocalStorage event coordination.",
-      links: {
-        github: "https://github.com/sana-javed-04/perfume-website",
-        live: "https://perfume-gray-mu.vercel.app/",
-        video: null,
-        docs: null,
-      },
-      media: {
-        cover: "/images/perfume.png",
         gallery: [],
         videos: [],
       },
@@ -553,6 +553,56 @@ export const portfolioData = {
       featured: false,
     },
     {
+      id: 6,
+      slug: "pulsefit-elite-club",
+      title: "PulseFit Elite Longevity Club",
+      category: "Frontend",
+      projectType: "Internship Project",
+      technology: "JavaScript",
+      shortDescription:
+        "Commercial-grade responsive athletic conditioning and longevity facility landing page built with semantic HTML5, CSS3, and interactive components.",
+      fullDescription:
+        "PulseFit Elite is a luxury fitness, athletic conditioning, and longevity recovery facility landing page engineered as Project 02 for The Sky Gen Web Development internship. Features biometric training overviews, membership tiers, FAQ accordions, interactive Swiper carousels, AOS scroll reveals, and verified desktop/tablet/mobile responsiveness.",
+      features: [
+        "Commercial-grade landing layout with Space Grotesk & Outfit typography",
+        "Interactive membership tiers and biometric recovery showcases",
+        "Swiper.js carousels and FAQ accordion controls",
+        "Verified responsive layouts across laptop, tablet, and mobile viewports",
+      ],
+      techStack: ["HTML5", "CSS3", "JavaScript", "Swiper.js", "AOS"],
+      frontendArchitecture:
+        "Semantic HTML5, modular CSS3 responsive breakpoints, Swiper.js carousels, and AOS scroll reveal choreography.",
+      links: {
+        github: "https://github.com/sana-javed-04/tsg-webdev-p02-sanajaved",
+        live: "https://tsg-webdev-p02-sanajaved.vercel.app",
+        video: null,
+        docs: null,
+      },
+      media: {
+        cover: "/images/projects/p2-laptop.png",
+        gallery: [
+          {
+            type: "image",
+            src: "/images/projects/p2-laptop.png",
+            caption: "Desktop Full-Page Capture (1920px)",
+          },
+          {
+            type: "image",
+            src: "/images/projects/p2-tablet.png",
+            caption: "Tablet Viewport Full-Page Capture (864px)",
+          },
+          {
+            type: "image",
+            src: "/images/projects/p2-mobile.png",
+            caption: "Mobile Viewport Full-Page Capture (563px)",
+          },
+        ],
+        videos: [],
+      },
+      status: "Completed",
+      featured: false,
+    },
+    {
       id: 5,
       slug: "react-developer-portfolio",
       title: "Personal Developer Portfolio (React.js & Express API)",
@@ -617,56 +667,7 @@ export const portfolioData = {
       status: "Completed",
       featured: true,
     },
-    {
-      id: 6,
-      slug: "pulsefit-elite-club",
-      title: "PulseFit Elite Longevity Club",
-      category: "Frontend",
-      projectType: "Internship Project",
-      technology: "JavaScript",
-      shortDescription:
-        "Commercial-grade responsive athletic conditioning and longevity facility landing page built with semantic HTML5, CSS3, and interactive components.",
-      fullDescription:
-        "PulseFit Elite is a luxury fitness, athletic conditioning, and longevity recovery facility landing page engineered as Project 02 for The Sky Gen Web Development internship. Features biometric training overviews, membership tiers, FAQ accordions, interactive Swiper carousels, AOS scroll reveals, and verified desktop/tablet/mobile responsiveness.",
-      features: [
-        "Commercial-grade landing layout with Space Grotesk & Outfit typography",
-        "Interactive membership tiers and biometric recovery showcases",
-        "Swiper.js carousels and FAQ accordion controls",
-        "Verified responsive layouts across laptop, tablet, and mobile viewports",
-      ],
-      techStack: ["HTML5", "CSS3", "JavaScript", "Swiper.js", "AOS"],
-      frontendArchitecture:
-        "Semantic HTML5, modular CSS3 responsive breakpoints, Swiper.js carousels, and AOS scroll reveal choreography.",
-      links: {
-        github: "https://github.com/sana-javed-04/tsg-webdev-p02-sanajaved",
-        live: "https://tsg-webdev-p02-sanajaved.vercel.app",
-        video: null,
-        docs: null,
-      },
-      media: {
-        cover: "/images/projects/p2-laptop.png",
-        gallery: [
-          {
-            type: "image",
-            src: "/images/projects/p2-laptop.png",
-            caption: "Desktop Full-Page Capture (1920px)",
-          },
-          {
-            type: "image",
-            src: "/images/projects/p2-tablet.png",
-            caption: "Tablet Viewport Full-Page Capture (864px)",
-          },
-          {
-            type: "image",
-            src: "/images/projects/p2-mobile.png",
-            caption: "Mobile Viewport Full-Page Capture (563px)",
-          },
-        ],
-        videos: [],
-      },
-      status: "Completed",
-      featured: false,
-    },
+
     {
       id: 7,
       slug: "aura-studio-platform",
