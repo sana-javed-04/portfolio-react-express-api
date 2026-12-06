@@ -187,7 +187,7 @@ export const portfolioData = {
       slug: "shareshelf",
       title: "ShareShelf — Hyper-Local Community Sharing Platform",
       category: "Full-Stack",
-      projectType: "Academic Project (Final Year MVP)",
+      projectType: "Academic Project",
       technology: "React & TypeScript",
       shortDescription:
         "Privacy-preserving hyper-local platform for renting, donating, and selling second-hand items within local communities, featuring map proximity search and 4-digit PIN handovers.",
@@ -671,8 +671,8 @@ export const portfolioData = {
       id: 104,
       slug: "cypher-pearls",
       title: "CYPHER PEARLS — Custom Binary-Encoded Luxury Jewelry Studio",
-      category: "Frontend",
-      projectType: "E-Commerce & Interactive Product Studio",
+      category: "Full-Stack",
+      projectType: "E-Commerce",
       technology: "React & TypeScript",
       shortDescription:
         "Interactive luxury jewelry storefront that encodes custom names, dates, and secret words into real-time 3D-styled binary pearl bracelet previews with direct WhatsApp order checkout.",
