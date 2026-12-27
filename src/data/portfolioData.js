@@ -183,7 +183,7 @@ export const portfolioData = {
   ],
   projects: [
     {
-      id: 101,
+      id: 1,
       slug: "shareshelf",
       title: "ShareShelf — Hyper-Local Community Sharing Platform",
       category: "Full-Stack",
@@ -242,7 +242,7 @@ export const portfolioData = {
       featured: true,
     },
     {
-      id: 103,
+      id: 2,
       slug: "aura-atelier-fragrance-ecommerce",
       aliases: ["scentsation-perfume-ecommerce"],
       title: "AURA ATELIER — Luxury Niche Fragrance E-Commerce",
@@ -290,7 +290,7 @@ export const portfolioData = {
       featured: true,
     },
     {
-      id: 102,
+      id: 3,
       slug: "hissaclub",
       title: "HissaClub — Privacy-First Group Expense & Pool Platform",
       category: "Full-Stack",
@@ -347,7 +347,7 @@ export const portfolioData = {
       featured: true,
     },
     {
-      id: 1,
+      id: 4,
       slug: "autolux-car-dealership",
       title: "AutoLux Car Dealership",
       category: "Frontend",
@@ -398,7 +398,7 @@ export const portfolioData = {
       featured: true,
     },
     {
-      id: 2,
+      id: 5,
       slug: "luxury-interior-studio",
       title: "Luxury Interior Studio",
       category: "Frontend",
@@ -450,7 +450,7 @@ export const portfolioData = {
       featured: false,
     },
     {
-      id: 3,
+      id: 6,
       slug: "food-point-restaurant",
       title: "Food Point Restaurant",
       category: "Frontend",
@@ -502,7 +502,7 @@ export const portfolioData = {
       featured: false,
     },
     {
-      id: 4,
+      id: 7,
       slug: "kind-heart-charity",
       title: "Kind Heart Charity",
       category: "Frontend",
@@ -553,7 +553,7 @@ export const portfolioData = {
       featured: false,
     },
     {
-      id: 6,
+      id: 8,
       slug: "pulsefit-elite-club",
       title: "PulseFit Elite Longevity Club",
       category: "Frontend",
@@ -603,7 +603,7 @@ export const portfolioData = {
       featured: false,
     },
     {
-      id: 5,
+      id: 9,
       slug: "react-developer-portfolio",
       title: "Personal Developer Portfolio (React.js & Express API)",
       category: "Full-Stack",
@@ -668,7 +668,7 @@ export const portfolioData = {
       featured: true,
     },
     {
-      id: 104,
+      id: 10,
       slug: "cypher-pearls",
       title: "CYPHER PEARLS — Custom Binary-Encoded Luxury Jewelry Studio",
       category: "Full-Stack",
@@ -721,7 +721,7 @@ export const portfolioData = {
       featured: true,
     },
     {
-      id: 7,
+      id: 11,
       slug: "aura-studio-platform",
       title: "AURA Studio Editorial Blog Platform",
       category: "Frontend",
@@ -755,7 +755,76 @@ export const portfolioData = {
       featured: false,
     },
     {
-      id: 9,
+      id: 12,
+      slug: "client-enquiry-management-app",
+      title: "Client Enquiry Management App",
+      category: "Full-Stack",
+      projectType: "Internship Project",
+      technology: "Python & Flask",
+      shortDescription:
+        "Full-stack enquiry management app built during my Sovelux Software House internship. Clients send enquiries from a public page, and the team manages them on a separate dashboard with search, filters and status tracking.",
+      fullDescription:
+        "The Client Enquiry Management App is a full-stack web application built as my Week 1 internship task at Sovelux Software House. Like a real business website, it has two separate screens: a public page where a client sends an enquiry through a validated form, and a team dashboard where staff review enquiries, search and filter them, open full details, and change each enquiry's status between New, In Review, Contacted and Closed. The interface uses the Sovelux navy, gold and cream brand colours and logo, and works on both mobile and desktop.",
+      problemStatement:
+        "Small businesses receive client enquiries through calls and messages, which get lost or forgotten. There is no single place to record who asked for what, when they asked, and whether anyone has followed up with them.",
+      solution:
+        "The app gives clients a simple public enquiry form and gives the team a private dashboard. Every enquiry is validated, saved in a SQLite database through a Flask backend, and shown on the dashboard with its service, submission date and current status, so nothing is missed and follow-ups are easy to track.",
+      features: [
+        "Separate public enquiry page for clients and team dashboard for staff",
+        "Enquiry form with name, email, service of interest and message, with clear labels and validation on both frontend and backend",
+        "Enquiries saved through the backend into a SQLite database, with success and error messages",
+        "Dashboard list showing name, selected service, submission date and current status",
+        "Full detail view for each enquiry with status change: New, In Review, Contacted or Closed",
+        "Search by name, email or service, plus filters by service and status",
+        "Dashboard counts for total, new, in-review and closed enquiries",
+        "Responsive Sovelux-branded design that works on mobile and desktop",
+      ],
+      techStack: [
+        "Python",
+        "Flask",
+        "SQLite",
+        "HTML5",
+        "CSS3",
+        "JavaScript (ES Modules)",
+      ],
+      frontendArchitecture:
+        "Server-rendered HTML templates with reusable components (header, form, list, detail modal), organised CSS split into design tokens, components and layout, and modular JavaScript split into an API client, UI helpers, and separate page logic for the public form and the dashboard.",
+      backendArchitecture:
+        "Flask application factory with blueprints for page routes and JSON API routes, a service layer holding the business rules and validation, and a repository layer holding all SQL queries, keeping the code clean, manageable and reusable.",
+      databaseIntegration:
+        "SQLite database created automatically on first run, storing each enquiry's name, email, service, message, status and submission date, with fictional sample enquiries seeded for demonstration.",
+      apiFunctionality:
+        "REST-style JSON API for listing enquiries with search and filters, creating a new enquiry, fetching full details of one enquiry, and updating an enquiry's status, with consistent success and error responses.",
+      developmentChallenges:
+        "Keeping client and team views separate without user accounts was solved by splitting the app into a public page that only shows the form and a dashboard that only shows received enquiries, while keeping both screens consistent through shared templates and brand design tokens.",
+      links: {
+        github:
+          "https://github.com/sana-javed-04/client-enquiry-management-app",
+        live: null,
+        video: null,
+        docs: null,
+      },
+      media: {
+        cover: "/images/client-enquiry.png",
+        gallery: [
+          {
+            type: "image",
+            src: "/images/client-enquiry.png",
+            caption: "Public Enquiry Page for Clients",
+          },
+          {
+            type: "image",
+            src: "/images/client-enquiry-dashboard.png",
+            caption: "Team Dashboard with Search, Filters and Status Tracking",
+          },
+        ],
+        videos: [],
+      },
+      status: "Completed",
+      featured: true,
+    },
+    {
+      id: 13,
       slug: "flutter-bmi-calculator",
       title: "Flutter BMI Calculator App",
       category: "Mobile Apps",
@@ -800,7 +869,7 @@ export const portfolioData = {
       featured: false,
     },
     {
-      id: 10,
+      id: 14,
       slug: "flutter-currency-converter",
       title: "Flutter Offline Currency Converter App",
       category: "Mobile Apps",
@@ -835,7 +904,7 @@ export const portfolioData = {
       featured: false,
     },
     {
-      id: 11,
+      id: 15,
       slug: "flutter-news-app",
       title: "Flutter News Application",
       category: "Mobile Apps",
@@ -869,7 +938,7 @@ export const portfolioData = {
       featured: false,
     },
     {
-      id: 14,
+      id: 16,
       slug: "interactive-bear-login-form",
       title: "Interactive Animated Panda Login Form",
       category: "Frontend",
@@ -911,7 +980,7 @@ export const portfolioData = {
       featured: false,
     },
     {
-      id: 15,
+      id: 17,
       slug: "neomorphic-math-calculator",
       title: "Neomorphic Math Calculator",
       category: "Frontend",
@@ -951,7 +1020,7 @@ export const portfolioData = {
       featured: false,
     },
     {
-      id: 16,
+      id: 18,
       slug: "interactive-quiz-portal",
       title: "Interactive Quiz Portal",
       category: "Frontend",
@@ -1000,7 +1069,7 @@ export const portfolioData = {
       featured: false,
     },
     {
-      id: 17,
+      id: 19,
       slug: "todo-list-app",
       title: "TaskFlow To-Do Application",
       category: "Frontend",
@@ -1044,7 +1113,7 @@ export const portfolioData = {
       featured: false,
     },
     {
-      id: 18,
+      id: 20,
       slug: "weather-insights-app",
       title: "Weather Insights Dashboard",
       category: "Frontend",
@@ -1094,7 +1163,7 @@ export const portfolioData = {
       featured: false,
     },
     {
-      id: 19,
+      id: 21,
       slug: "simon-memory-game",
       title: "Simon Memory Pattern Game",
       category: "Frontend",
@@ -1144,7 +1213,7 @@ export const portfolioData = {
       featured: false,
     },
     {
-      id: 20,
+      id: 22,
       slug: "interactive-choice-webapp",
       title: "Interactive Choice Web App (Yes/No)",
       category: "Frontend",
