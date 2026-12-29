@@ -762,22 +762,23 @@ export const portfolioData = {
       projectType: "Internship Project",
       technology: "Python & Flask",
       shortDescription:
-        "Full-stack enquiry management app built during my Sovelux Software House internship. Clients send enquiries from a public page, and the team manages them on a separate dashboard with search, filters and status tracking.",
+        "Full-stack enquiry management app built during my Sovelux Software House internship. Clients send enquiries from a public page, and the team manages them on a password-protected dashboard with summary counts, status filter buttons, search and status tracking.",
       fullDescription:
-        "The Client Enquiry Management App is a full-stack web application built as my Week 1 internship task at Sovelux Software House. Like a real business website, it has two separate screens: a public page where a client sends an enquiry through a validated form, and a team dashboard where staff review enquiries, search and filter them, open full details, and change each enquiry's status between New, In Review, Contacted and Closed. The interface uses the Sovelux navy, gold and cream brand colours and logo, and works on both mobile and desktop.",
+        "The Client Enquiry Management App is a full-stack web application built during my internship at Sovelux Software House. Like a real business website, it has separate screens for clients and staff: a public page where a client sends an enquiry through a validated form, a secure team login, and a protected dashboard where staff see summary counts, filter enquiries by status, search them, open full details, and change each enquiry's status between New, In Review, Contacted and Closed. The interface uses the Sovelux navy, gold and cream brand colours and logo, and works on both mobile and desktop.",
       problemStatement:
         "Small businesses receive client enquiries through calls and messages, which get lost or forgotten. There is no single place to record who asked for what, when they asked, and whether anyone has followed up with them.",
       solution:
-        "The app gives clients a simple public enquiry form and gives the team a private dashboard. Every enquiry is validated, saved in a SQLite database through a Flask backend, and shown on the dashboard with its service, submission date and current status, so nothing is missed and follow-ups are easy to track.",
+        "The app gives clients a simple public enquiry form and gives the team a private, login-protected dashboard. Every enquiry is validated, saved in a SQLite database through a Flask backend, and shown on the dashboard with summary counts and status filter buttons, so the team can instantly see what is new, in review, contacted or closed and follow up without missing anything.",
       features: [
-        "Separate public enquiry page for clients and team dashboard for staff",
+        "Separate public enquiry page for clients and a password-protected team dashboard for staff, with secure team login and logout",
         "Enquiry form with name, email, service of interest and message, with clear labels and validation on both frontend and backend",
         "Enquiries saved through the backend into a SQLite database, with success and error messages",
         "Dashboard list showing name, selected service, submission date and current status",
         "Full detail view for each enquiry with status change: New, In Review, Contacted or Closed",
-        "Search by name, email or service, plus filters by service and status",
-        "Dashboard counts for total, new, in-review and closed enquiries",
+        "Summary count cards for Total, New, In Review, Contacted and Closed enquiries, calculated from saved data",
+        "Status filter buttons (All, New, In Review, Contacted, Closed) with live count badges, combined with search by name, email or service and a service filter",
         "Responsive Sovelux-branded design that works on mobile and desktop",
+        "Automated test suite covering enquiries, summary counts, status filtering, team login protection and CSRF checks",
       ],
       techStack: [
         "Python",
@@ -790,13 +791,13 @@ export const portfolioData = {
       frontendArchitecture:
         "Server-rendered HTML templates with reusable components (header, form, list, detail modal), organised CSS split into design tokens, components and layout, and modular JavaScript split into an API client, UI helpers, and separate page logic for the public form and the dashboard.",
       backendArchitecture:
-        "Flask application factory with blueprints for page routes and JSON API routes, a service layer holding the business rules and validation, and a repository layer holding all SQL queries, keeping the code clean, manageable and reusable.",
+        "Flask application factory with blueprints for page routes and JSON API routes, a service layer holding the business rules and validation, a repository layer holding all SQL queries, and a dedicated auth module providing hashed-password team login, session expiry, CSRF protection, failed-login lockout and security headers.",
       databaseIntegration:
-        "SQLite database created automatically on first run, storing each enquiry's name, email, service, message, status and submission date, with fictional sample enquiries seeded for demonstration.",
+        "SQLite database created automatically on first run, storing each enquiry's name, email, service, message, status and submission date, with fictional sample enquiries seeded for demonstration and automatic in-place migration so existing databases keep working without losing data.",
       apiFunctionality:
-        "REST-style JSON API for listing enquiries with search and filters, creating a new enquiry, fetching full details of one enquiry, and updating an enquiry's status, with consistent success and error responses.",
+        "REST-style JSON API for listing enquiries with search, service and status filters plus whole-inbox summary counts, creating a new enquiry, fetching full details, and updating status with fresh counts in the same response. Only enquiry submission is public; reading or changing enquiries requires a team login.",
       developmentChallenges:
-        "Keeping client and team views separate without user accounts was solved by splitting the app into a public page that only shows the form and a dashboard that only shows received enquiries, while keeping both screens consistent through shared templates and brand design tokens.",
+        "Protecting client data while keeping the app simple was solved with a shared team login using a hashed password, HttpOnly session cookies, CSRF tokens and login lockout, while summary counts are calculated server-side from all saved enquiries so they stay accurate even when filters or search are active.",
       links: {
         github:
           "https://github.com/sana-javed-04/client-enquiry-management-app",
@@ -814,8 +815,14 @@ export const portfolioData = {
           },
           {
             type: "image",
+            src: "/images/client-enquiry-login.png",
+            caption: "Secure Team Login for the Dashboard",
+          },
+          {
+            type: "image",
             src: "/images/client-enquiry-dashboard.png",
-            caption: "Team Dashboard with Search, Filters and Status Tracking",
+            caption:
+              "Team Dashboard with Summary Counts and Status Filter Buttons",
           },
         ],
         videos: [],
