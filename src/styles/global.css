@@ -942,12 +942,13 @@ body.light-mode .header.scrolled {
   display: flex;
   justify-content: center;
   position: relative;
+  margin-top: -70px;
 }
 
 .media-frame {
   position: relative;
   width: 100%;
-  max-width: 380px;
+  max-width: 440px;
   border-radius: 0;
   border: none;
   background: transparent;
@@ -3624,6 +3625,7 @@ body.light-mode .js-icon {
 
   .hero-media {
     order: -1;
+    margin-top: 0;
   }
 
   .media-frame {
